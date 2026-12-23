@@ -1,0 +1,2012 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Elterngespräch – Gesprächsvorbereitung</title>
+<style>
+:root{--font:Avenir,"Avenir Next",system-ui,-apple-system,sans-serif;font:16px/1.5 var(--font);color:#343434;background:#f6f6f6;--muted:#626262;--line:#dbdbdb;--accent:#4b4b4b}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+a{color:#333}
+::selection{background:#d4d4d4;color:#111}
+h1,h2,h3,p{margin:0}
+.banner{background:#171717;color:#fff;padding:22px clamp(18px,4vw,64px);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.banner h1{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--font);letter-spacing:-.03em}
+.banner p{color:#e6e6e6;margin-top:5px}
+.actions,.row,.reorder{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);border-radius:8px;background:white;padding:8px 12px;min-height:44px;cursor:pointer;font-weight:600}
+button:hover:not(:disabled){background:#f2f2f2}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #727272;outline-offset:2px}
+.banner button{color:#343434}
+.banner .primary{background:#f1f1f1;border-color:#f1f1f1}
+.notice{padding:9px clamp(18px,4vw,64px);background:#ebebeb;color:#484848;font-size:.9rem}
+#status:not(:empty){padding:9px clamp(18px,4vw,64px);background:#f1f1f1}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1780px;margin:auto}
+.editor,.preview{padding:24px clamp(16px,3vw,44px);min-width:0}
+.preview{background:#ececec;border-left:1px solid var(--line);position:sticky;top:0;max-height:100vh;overflow:auto;align-self:start}
+.pane-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.pane-title h2{font-size:1.12rem}
+.pane-title span,.muted{color:var(--muted);font-size:.88rem}
+details,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;padding:14px 16px;overflow-wrap:anywhere}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.inside,.panel{padding:14px 16px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wide{grid-column:1/-1}
+label.field{display:grid;gap:5px;min-width:0;font-weight:600;font-size:.9rem}
+input:not([type=checkbox]),select,textarea{background:#fcfcfc;border:1px solid #c6c6c6;border-radius:7px;padding:8px 10px;min-height:44px;min-width:0;width:100%;font-size:16px;font-weight:400}
+textarea{resize:vertical}
+.stack>*+*{margin-top:12px}
+.indicator{display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,44%);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #ececec}
+.indicator span{overflow-wrap:anywhere}
+.indicator select[data-mark="1"]{background:#ededed}
+.indicator select[data-mark="2"]{background:#f1f1f1}
+.indicator select[data-mark="3"]{background:#efefef}
+.check{display:flex;align-items:center;gap:8px;min-height:44px}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.subheading{font-size:.88rem;color:#575757;margin:15px 0 8px}
+.reorder{justify-content:space-between;flex-wrap:nowrap}
+.reorder>span{overflow-wrap:anywhere}
+.reorder .actions{flex-wrap:nowrap}
+.reorder button{padding:6px 10px}
+#preview-link{display:none}
+.people-group{border-top:1px solid var(--line);padding-top:12px}
+.people-group h3{font-size:1rem;margin-bottom:8px}
+.participant{border:1px solid var(--line);border-radius:8px;padding:10px}
+.participant button{justify-self:start}
+.subject-row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.25fr);align-items:end}
+.subject-row .check{overflow-wrap:anywhere}
+@media(max-width:920px){.subject-row{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-row .check{grid-column:1/-1}}
+.skill-guide{display:grid;gap:8px;background:#f4f4f4;border:1px solid var(--line);border-radius:8px;padding:12px}
+.skill-guide p{font-size:.88rem}
+.skill-guide strong{color:#3f3f3f}
+.year-panel{border-left:4px solid var(--accent)}
+.year-panel .row{margin-top:10px;align-items:flex-end}
+.year-panel .field{flex:1 1 9rem;min-width:min(100%,9rem)}
+.year-panel .field:first-child{flex-basis:13rem}
+.year-panel .field select,.year-panel .row button{height:44px}
+.year-panel .year-actions{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.year-panel .year-actions button{white-space:nowrap}
+.year-hint{margin-top:8px}
+.year-history{background:#f2f2f2;border-left:3px solid #a2a2a2;border-radius:4px;padding:9px 12px;overflow-wrap:anywhere}
+.year-history p{white-space:pre-wrap}
+.criterion-note textarea{min-height:9rem;field-sizing:content}
+.sheet .year-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:2mm;border-bottom:1px solid #e3e3e3}
+.sheet .year-cell{min-width:0;padding:0 2.5mm 1mm}
+.sheet .year-cell+.year-cell{border-left:1px solid #d3d3d3}
+.sheet .year-label{display:block;font-size:10pt;font-weight:700;color:#4b4b4b;background:#f2f2f2;padding:1mm 2.5mm;margin:0 -2.5mm 1mm}
+
+.sheet .symbol-guide{font-size:10pt;color:#4f4f4f}
+.sheet-slot{position:relative;width:100%;margin:0 auto 16px}
+.sheet{box-sizing:border-box;width:210mm;height:297mm;padding:10mm 11mm;background:#fff;color:#262626;position:relative;transform-origin:top left;font:10pt/1.35 var(--font);overflow-wrap:anywhere}
+.sheet-body{height:267mm;display:flow-root}
+.sheet-footer{position:absolute;bottom:8mm;left:11mm;right:11mm;display:flex;justify-content:space-between;border-top:1px solid #b4b4b4;padding-top:1.5mm;font-size:8pt;color:#595959}
+.sheet h1{font:750 18pt/1.18 var(--font);letter-spacing:-.025em;margin:1mm 0 3mm}
+.sheet .kicker{border-bottom:1px solid #b4b4b4;padding-bottom:1.5mm;font-size:8pt;color:#595959}
+.sheet h2{font-size:10pt;font-weight:750;line-height:1.25;border-top:1px solid #b8b8b8;padding-top:1.6mm;margin:3.1mm 0 1.6mm;color:#252525}
+.sheet h3{font-size:10pt;font-weight:700;margin:2mm 0 1mm;color:#333}
+.sheet p{white-space:pre-wrap;margin:0 0 1.4mm}
+.sheet .metadata{display:grid;grid-template-columns:minmax(36mm,1fr) minmax(0,3.3fr);gap:3mm;background:#f1f1f1;padding:.65mm 2.5mm;margin:0}
+.sheet .metadata,.sheet .metadata-title{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .metadata-title{background:#e2e2e2;font-weight:750;padding:1mm 2.5mm;margin:0}
+.personal-card{background:#f0f0f0}
+.personal-card>.inside{padding:10px 14px}
+.personal-card .fields{gap:8px 12px}
+.personal-card .people-group{padding-top:8px}
+.personal-card .people-group h3{margin-bottom:6px}
+.personal-card .stack>*+*{margin-top:8px}
+.sheet .metadata strong{font-size:10pt;color:#4f4f4f}
+.sheet .mark{font-weight:800}
+.sheet .line{height:8mm;border-bottom:1px solid #b8b8b8}
+.sheet .empty{color:#5f5f5f;margin-top:7mm}
+#measure{position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none}
+@media(max-width:760px){.workspace{display:block}.preview{position:static;border-left:0;border-top:1px solid var(--line);max-height:none}#preview-link{display:inline}}
+@media(max-width:440px){.fields,.indicator{grid-template-columns:minmax(0,1fr)}.indicator{gap:4px}}
+@page{size:A4;margin:0}
+@media screen{.sheet-slot{overflow:hidden;box-shadow:0 2px 12px #0000001a}}
+@media print{
+html,body,.workspace,.preview,#sheets{display:block!important;width:auto!important;margin:0!important;padding:0!important;background:white!important}
+.banner,.notice,#status,.editor,.pane-title,#measure,dialog,.print-help,.action-help{display:none!important}
+.preview{position:static;max-height:none;overflow:visible;border:0}
+.sheet-slot{width:auto!important;height:auto!important;max-width:none!important;margin:0!important}
+.sheet-slot+.sheet-slot{break-before:page;page-break-before:always}
+.sheet{transform:none!important;width:210mm;height:296mm;margin:0}
+}
+dialog{border:1px solid #aaa;border-radius:13px;padding:22px;color:#171717;background:#fff;width:min(32rem,calc(100% - 28px));box-shadow:0 16px 60px #0003}
+dialog::backdrop{background:#0007}
+dialog h2{font-size:1.15rem;margin-bottom:8px}
+dialog .actions{margin-top:14px}
+.dialog-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #bcbcbc;border-radius:8px;text-decoration:none;color:#222;font-weight:650}
+.dialog-link:hover{background:#ededed}
+.dialog-primary{background:#232323;color:#fff;border-color:#232323}
+.dialog-primary:hover:not(:disabled){background:#454545}
+dialog textarea{margin-top:12px}
+.sheet .year-overview{margin-top:3mm}
+.sheet .year-overview.single-year{grid-template-columns:minmax(0,1fr)}
+.sheet .year-overview .year-cell{padding-bottom:0}
+.sheet .year-overview .year-label{margin-bottom:0;background:#e5e5e5}
+.sheet .year-pair:not(.year-overview) .year-cell{padding-top:.5mm}
+.sheet .year-pair{break-inside:avoid}
+.sheet .year-cell p{margin-bottom:.75mm}
+.sheet .criterion-indicators{border-bottom:0;margin-bottom:0}
+.sheet .note-layout{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.9mm;margin-top:1.5mm}
+.sheet .note-layout>span:first-child{white-space:normal}
+.sheet .year-ruled .year-cell{padding-bottom:1.5mm}
+.print-help{padding:14px 18px;background:#f0f0f0}
+.print-window #sheets{width:max-content;margin:12px auto}
+.action-help{padding:10px clamp(18px,4vw,64px);background:#f0f0f0;border-bottom:1px solid var(--line)}
+.action-help .actions{margin-top:8px}
+.clipboard-option{margin-top:14px}
+.text-button{appearance:none;border:0;background:transparent;text-decoration:underline;min-height:auto;padding:0 2px;color:inherit;font-weight:650}
+
+
+/* Gesprächsmodus – nur Bildschirmansicht */
+.meeting-switch{display:flex;gap:8px;padding:12px clamp(18px,4vw,64px);background:#fff;border-bottom:1px solid var(--line)}
+.meeting-switch button[aria-pressed=true],.meeting-switch button[aria-pressed=true]:hover:not(:disabled){background:#000000;color:#fff;border-color:#000000}
+#meeting[hidden]{display:none}
+#meeting{max-width:1250px;margin:auto;padding:24px clamp(16px,3vw,44px)}
+.meeting-header{margin-bottom:18px}.meeting-header p{white-space:pre-wrap;overflow-wrap:anywhere}
+.meeting-grid{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,3fr);gap:18px;align-items:start}
+.meeting-nav{position:sticky;top:12px;display:grid;gap:6px}.meeting-nav button{text-align:left;overflow-wrap:anywhere}.meeting-nav button[aria-current=true]{background:#e5e5e5;border-color:#777}
+.meeting-progress{width:100%;accent-color:#555}.meeting-prepared{background:#f4f4f4;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.meeting-content textarea{min-height:120px}.meeting-content .check{align-items:flex-start}.meeting-content .check input{margin-top:4px}.meeting-content .check span{overflow-wrap:anywhere}.meeting-content .checked span{text-decoration:line-through;color:var(--muted)}
+.meeting-content h2{overflow-wrap:anywhere}.meeting-content .actions{justify-content:space-between}
+@media screen{body.meeting-mode .workspace{display:none}}
+@media(max-width:760px){.meeting-grid{grid-template-columns:1fr}.meeting-nav{position:static;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media print{#meeting,.meeting-switch{display:none!important}}
+
+
+@media(prefers-color-scheme:dark){@media screen{html{color-scheme:dark}:root{color:#eee;background:#202020;--muted:#bbb;--line:#555;--accent:#aaa}body .panel,body details,body button,body input:not([type=checkbox]),body select,body textarea,body dialog{background:#303030;color:#eee;border-color:#666}body .preview,body .notice,body .skill-guide,body .year-history,body .meeting-prepared,body .action-help,body #status,body .personal-card{background:#292929;color:#eee}body .subheading,body .skill-guide strong,body a{color:#ddd}body button:hover:not(:disabled){background:#444}body .sheet{color:#262626;color-scheme:light}}}
+.meeting-content textarea,#meeting textarea{min-height:7rem;field-sizing:content}.priority{color:#a47716}.extra-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.extra-tools select{width:auto}.privacy-cover{position:fixed;inset:0;background:#222;color:white;z-index:9999;display:grid;place-content:center;text-align:center;gap:20px}.privacy-cover[hidden]{display:none}.privacy-cover button{color:#222;background:white}.template-tools{display:flex;gap:6px;flex-wrap:wrap}.template-tools select{flex:1;min-width:120px}.meeting-large #meeting{font-size:1.2rem}.meeting-large #meeting textarea{font-size:1.2rem}@media print{.extra-tools,.privacy-cover{display:none!important}}
+.indicator-priority-controls{display:grid;gap:4px;min-width:0}
+.indicator-priority{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);cursor:pointer;min-height:28px}
+.indicator-priority[hidden]{display:none}
+.indicator-priority input{width:16px;height:16px;margin:0;accent-color:#a47716;flex:none}
+@media screen{body button[aria-pressed="true"],body .meeting-nav button[aria-current="true"]{background:#000000;color:#fff;border-color:#000000}body button[aria-pressed="true"]:hover:not(:disabled),body .meeting-nav button[aria-current="true"]:hover:not(:disabled){background:#000000;color:#fff;border-color:#000000}}
+
+/* Persönliches Farbschema – nur Bildschirm, Druck bleibt unverändert. */
+.meeting-switch{flex-wrap:wrap;align-items:center}
+.theme-picker{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.8rem}
+.theme-picker select{width:auto;min-height:34px;padding:4px 24px 4px 8px;font-size:.8rem}
+@media screen{
+html[data-theme="sage"]{--theme-bg:#edf3ed;--theme-surface:#f8faf7;--theme-soft:#dce8dc;--theme-line:#c1d3c1;--theme-strong:#405c49;--theme-hover:#e8f0e7;--theme-active:#405c49;--theme-active-text:#fff}
+@media(prefers-color-scheme:dark){html[data-theme="sage"]{--theme-bg:#26332b;--theme-surface:#303f34;--theme-soft:#394b3e;--theme-line:#566d5b;--theme-strong:#405c49;--theme-hover:#394b3e;--theme-active:#b9d3bc;--theme-active-text:#202020}}
+html[data-theme="blue"]{--theme-bg:#edf2f7;--theme-surface:#f8fafc;--theme-soft:#dce7f1;--theme-line:#bfcede;--theme-strong:#405b75;--theme-hover:#e7eff7;--theme-active:#405b75;--theme-active-text:#fff}
+@media(prefers-color-scheme:dark){html[data-theme="blue"]{--theme-bg:#25303c;--theme-surface:#303e4d;--theme-soft:#394b5e;--theme-line:#536b82;--theme-strong:#405b75;--theme-hover:#394b5e;--theme-active:#b8cfe6;--theme-active-text:#202020}}
+html[data-theme="rose"]{--theme-bg:#f7eff1;--theme-surface:#fdf9fa;--theme-soft:#efdee4;--theme-line:#dec3ce;--theme-strong:#795361;--theme-hover:#f5e8ed;--theme-active:#795361;--theme-active-text:#fff}
+@media(prefers-color-scheme:dark){html[data-theme="rose"]{--theme-bg:#392c32;--theme-surface:#49373f;--theme-soft:#57434c;--theme-line:#795b68;--theme-strong:#795361;--theme-hover:#57434c;--theme-active:#e2b9ca;--theme-active-text:#202020}}
+html[data-theme="sand"]{--theme-bg:#f6f1e8;--theme-surface:#fdfbf7;--theme-soft:#eee3d0;--theme-line:#d9c9ab;--theme-strong:#725e40;--theme-hover:#f4ebdc;--theme-active:#725e40;--theme-active-text:#fff}
+@media(prefers-color-scheme:dark){html[data-theme="sand"]{--theme-bg:#353026;--theme-surface:#443b2e;--theme-soft:#514635;--theme-line:#77674d;--theme-strong:#725e40;--theme-hover:#514635;--theme-active:#e0cda7;--theme-active-text:#202020}}
+html[data-theme="lavender"]{--theme-bg:#f2eff8;--theme-surface:#faf9fd;--theme-soft:#e5def2;--theme-line:#cfc3e1;--theme-strong:#65547e;--theme-hover:#eee8f7;--theme-active:#65547e;--theme-active-text:#fff}
+@media(prefers-color-scheme:dark){html[data-theme="lavender"]{--theme-bg:#302b3b;--theme-surface:#3d354b;--theme-soft:#4b405d;--theme-line:#6d5c84;--theme-strong:#65547e;--theme-hover:#4b405d;--theme-active:#d4c3ed;--theme-active-text:#202020}}
+html[data-theme]:not([data-theme="mono"]){background:var(--theme-bg);--line:var(--theme-line);--accent:var(--theme-active)}
+html[data-theme]:not([data-theme="mono"]) body .banner{background:var(--theme-strong)}
+html[data-theme]:not([data-theme="mono"]) body :is(.meeting-switch,.panel,details,button,input:not([type=checkbox]),select,textarea,dialog){background:var(--theme-surface);border-color:var(--theme-line)}
+html[data-theme]:not([data-theme="mono"]) body :is(.preview,.notice,.skill-guide,.year-history,.meeting-prepared,.action-help,#status,.personal-card){background:var(--theme-soft)}
+html[data-theme]:not([data-theme="mono"]) body .banner button{color:#343434;background:#fff}
+html[data-theme]:not([data-theme="mono"]) body button:hover:not(:disabled){background:var(--theme-hover)}
+html[data-theme]:not([data-theme="mono"]) body :is(button[aria-pressed="true"],.meeting-nav button[aria-current="true"],.dialog-primary),html[data-theme]:not([data-theme="mono"]) body :is(button[aria-pressed="true"],.meeting-nav button[aria-current="true"],.dialog-primary):hover:not(:disabled){background:var(--theme-active);color:var(--theme-active-text);border-color:var(--theme-active)}
+html[data-theme]:not([data-theme="mono"]) body .meeting-progress{accent-color:var(--theme-active)}
+html[data-theme]:not([data-theme="mono"]) body .indicator{border-bottom-color:var(--theme-line)}
+html[data-theme]:not([data-theme="mono"]) body .indicator select[data-mark]:not([data-mark="0"]){background:var(--theme-soft)}
+html[data-theme]:not([data-theme="mono"]) body .privacy-cover button{color:inherit;background:var(--theme-strong)}
+}
+
+.app-help-button{margin-left:4px;min-width:36px;min-height:36px;padding:4px 10px;border-radius:50%;font-size:1rem}
+.app-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:14px clamp(18px,4vw,64px);border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.app-footer .actions{gap:12px}.app-footer a{color:inherit}.app-footer button{font-size:inherit}.app-info{display:grid;gap:12px}.app-info h3{font-size:1rem}.app-info p{font-size:.93rem}.app-info a{color:inherit}
+@media print{.app-footer,.app-help-button{display:none!important}}
+/* Compact PDF comparison layout */
+.sheet h2{background:#e9e9e9;border:0;padding:1.3mm 2mm;margin:2mm 0 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet h3{margin:1.4mm 0 .8mm}.sheet h4{font-size:9pt;text-transform:uppercase;margin:1.5mm 0 .5mm;color:#555}
+.sheet .year-pair{margin-bottom:1mm}.sheet .line{height:7mm}.sheet .year-overview{margin-top:1.5mm}.sheet .year-label{background:#e5e5e5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .comparison-row{display:grid;grid-template-columns:minmax(0,1fr) 22mm 22mm;border-bottom:1px solid #ddd;align-items:start;gap:1mm;padding:.7mm 0}.sheet .comparison-row>span:not(:first-child){text-align:center;font-weight:700}.sheet .comparison-row.subject{grid-template-columns:30mm repeat(2,minmax(0,1fr))}.sheet .comparison-row.subject>span:not(:first-child){text-align:left;font-weight:400;white-space:pre-wrap}.sheet .comparison-row.subject>span:first-child{font-weight:700}.sheet .comparison-row.header{background:#eee;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet .symbol-guide{font-size:8pt;margin:1mm 0}.sheet .year-pair:has(.year-cell:empty){border-bottom-color:#eee}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div><h1>Elterngespräch</h1><p>Gesprächsvorbereitung</p></div>
+  <div class="actions">
+    <button id="reset" type="button">Neues Gespräch</button>
+    <button id="import" type="button">Gespräch öffnen</button>
+    <button id="export" type="button">Gespräch speichern</button>
+    <button id="save-pdf" type="button">PDF speichern</button>
+    <button id="print" class="primary" type="button">Drucken</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <input id="history-file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<p class="notice">Die Eingaben bleiben in dieser Sitzung. Mit «Gespräch speichern» lädst du eine Datei herunter, die du später mit «Gespräch öffnen» weiterbearbeiten kannst.</p>
+<p id="status" role="status"></p>
+<section id="action-help" class="action-help" aria-label="Hilfe zum Speichern und Drucken" hidden></section>
+<nav class="meeting-switch" aria-label="Arbeitsmodus"><button id="mode-prep" type="button" aria-pressed="true">Vorbereitung</button><button id="mode-meeting" type="button" aria-pressed="false">Gesprächsmodus</button><label class="theme-picker" for="app-theme"><span aria-hidden="true">◐</span> Farbschema <select id="app-theme"><option value="mono">Schwarz / Weiss</option><option value="sage">Salbei</option><option value="blue">Pastellblau</option><option value="rose">Altrosa</option><option value="sand">Sand</option><option value="lavender">Lavendel</option></select></label><button id="app-help" class="app-help-button" type="button" aria-label="Hilfe zur App" title="Hilfe zur App">?</button></nav>
+<section id="meeting" hidden aria-label="Gesprächsmodus"></section>
+<main class="workspace">
+  <section class="editor" aria-labelledby="editor-title">
+    <div class="pane-title"><h2 id="editor-title">Bearbeitung</h2><a id="preview-link" href="#preview">Zur Vorschau</a></div>
+    <div id="editor"></div>
+    <p class="muted clipboard-option"><button id="paste-open" class="text-button" type="button">Kopiertes Gespräch einfügen</button></p>
+  </section>
+  <section class="preview" id="preview" aria-labelledby="preview-title">
+    <div class="pane-title"><h2 id="preview-title">Live-Vorschau</h2><span id="page-count"></span></div>
+    <div id="sheets"></div>
+  </section>
+</main>
+<footer class="app-footer"><span>Elterngespräch · Version 1.0</span><div class="actions"><button id="app-demo" class="text-button" type="button">Demogespräch laden</button><button id="app-news" class="text-button" type="button">Was ist neu?</button><a href="mailto:benjamin.ferrari@hispeed.ch?subject=Feedback%20zur%20Webapp%20Elterngespr%C3%A4ch%20%E2%80%93%20Version%201.0">Feedback geben</a><button id="app-privacy" class="text-button" type="button">Datenschutz</button><button id="app-wipe" class="text-button" type="button">Alle lokalen Daten löschen</button></div></footer>
+<div id="measure" aria-hidden="true"></div>
+<dialog id="action-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-content"></div>
+  <div id="dialog-actions" class="actions"></div>
+</dialog>
+<script>
+// Local backup encryption: AES-256-GCM + PBKDF2-SHA-256; no network or external dependency.
+const privacyBackup = (() => {
+  const kind = 'schattdorf-encrypted-backup', rounds = 600000;
+  const enc = new TextEncoder(), dec = new TextDecoder('utf-8',{fatal:true});
+  function b64(bytes) {
+    let binary = '';
+    for(let i=0;i<bytes.length;i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
+    return btoa(binary);
+  }
+  function un64(str) {
+    if(typeof str!=='string') throw Error('Ungültige Sicherung');
+    const binary = atob(str), out = new Uint8Array(binary.length);
+    for(let i=0;i<out.length;i++) out[i]=binary.charCodeAt(i);
+    return out;
+  }
+  async function key(password,salt) {
+    if(!globalThis.crypto?.subtle) throw Error('Verschlüsselung benötigt HTTPS oder einen geeigneten lokalen Browser.');
+    const raw=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:rounds,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  }
+  async function encrypt(text,password) {
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const encrypted=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(kind+':1')},await key(password,salt),enc.encode(text)));
+    return JSON.stringify({type:kind,version:1,kdf:'PBKDF2-SHA256',iterations:rounds,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(encrypted)});
+  }
+  async function decrypt(obj,password) {
+    if(obj.version!==1||obj.kdf!=='PBKDF2-SHA256'||obj.iterations!==rounds||obj.cipher!=='AES-256-GCM') throw Error('Unbekanntes Verschlüsselungsformat.');
+    const salt=un64(obj.salt),iv=un64(obj.iv),data=un64(obj.data);
+    if(salt.length!==16||iv.length!==12||data.length<16) throw Error('Ungültige Sicherung.');
+    try {
+      return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:enc.encode(kind+':1')},await key(password,salt),data));
+    } catch { throw Error('Falsches Passwort oder beschädigte Sicherungsdatei.'); }
+  }
+  function ask(mode) {
+    return new Promise(resolve => {
+      const d=document.createElement('dialog');
+      d.className='no-print privacy-backup-dialog';
+      d.setAttribute('aria-label', mode==='write'?'Sicherung schützen':'Sicherung öffnen');
+      Object.assign(d.style,{maxWidth:'min(92vw,440px)',padding:'20px',border:'1px solid #888',borderRadius:'12px',background:'Canvas',color:'CanvasText',boxSizing:'border-box'});
+      const make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
+      d.append(make('h2',mode==='write'?'Sicherung schützen':'Sicherung öffnen'),
+        make('p',mode==='write'?'Wähle ein Passwort mit mindestens 12 Zeichen. Ohne dieses Passwort lässt sich die Sicherung nicht wiederherstellen. Der Dateiname bleibt sichtbar.':'Gib das Passwort der verschlüsselten Sicherung ein.'));
+      const input=(label,autocomplete)=>{const l=make('label',label),n=make('input');n.type='password';n.autocomplete=autocomplete;n.spellcheck=false;n.setAttribute('aria-label',label);Object.assign(l.style,{display:'block',margin:'10px 0'});Object.assign(n.style,{display:'block',width:'100%',boxSizing:'border-box'});l.append(n);d.append(l);return n;};
+      const p=input('Passwort',mode==='write'?'new-password':'current-password');
+      const repeat=mode==='write'?input('Passwort wiederholen','new-password'):null;
+      const status=make('p');status.setAttribute('role','status');d.append(status);
+      const actions=make('div');Object.assign(actions.style,{display:'flex',flexWrap:'wrap',gap:'8px',marginTop:'12px'});
+      const btn=(name,fn)=>{const b=make('button',name);b.type='button';b.onclick=fn;actions.append(b);return b;};
+      let value=null;
+      const finish=result=>{value=result;d.close();};
+      const go=()=>{if(!p.value||(repeat&&p.value.length<12)){status.textContent=repeat?'Bitte mindestens 12 Zeichen eingeben.':'Bitte Passwort eingeben.';return;}
+        if(repeat&&p.value!==repeat.value){status.textContent='Die Passwörter stimmen nicht überein.';return;}
+        finish({password:p.value});};
+      btn(mode==='write'?'Verschlüsselt speichern':'Öffnen',go);
+      btn('Abbrechen',()=>finish(null));
+      if(mode==='write')btn('Unverschlüsselt speichern',()=>{if(confirm('Diese JSON-Datei enthält möglicherweise vertrauliche Daten im Klartext. Nur an einem von der Schule zugelassenen, geschützten Speicherort ablegen. Trotzdem fortfahren?'))finish({plain:true});});
+      d.append(actions);
+      d.addEventListener('keydown',e=>{if(e.key==='Enter' && e.target.matches('input')){e.preventDefault();go();}});
+      d.addEventListener('close',()=>{p.value='';if(repeat)repeat.value='';d.remove();resolve(value);},{once:true});
+      document.body.append(d);
+      d.showModal();p.focus();
+    });
+  }
+  async function pack(text) {
+    const result=await ask('write');
+    if(!result)return null;
+    if(result.plain)return text;
+    if(!globalThis.crypto?.subtle)throw Error('Verschlüsselung ist in diesem Browserkontext nicht verfügbar. Öffne die App über HTTPS.');
+    return encrypt(text,result.password);
+  }
+  async function unpack(text) {
+    let obj;try{obj=JSON.parse(text);}catch{throw Error('Ungültige JSON-Datei.');}
+    if(obj?.type!==kind)return text; // Existing unencrypted backups remain compatible.
+    const result=await ask('read');if(!result)return null;
+    return decrypt(obj,result.password);
+  }
+  return {pack,unpack,encrypt,decrypt};
+})();
+
+</script>
+<script>
+"use strict";
+const criteria = [
+  ['1.1', 'sich aktiv am Unterricht beteiligen', [
+    'beteiligt sich am Unterricht', 'lernt gerne Neues',
+    'bringt eigene Ideen und Interessen ein', 'ist aufmerksam'
+  ]],
+  ['1.2', 'sorgfältig arbeiten', [
+    'arbeitet sauber und sorgfältig', 'gestaltet Arbeiten übersichtlich und lesefreundlich',
+    'geht mit Material und Einrichtungen sorgfältig um', 'hält Ordnung'
+  ]],
+  ['1.3', 'selbständig arbeiten', [
+    'arbeitet ohne ständige Kontrolle', 'sucht nach eigenen Lösungsideen und -wegen',
+    'plant seine Arbeiten (z.B. Wochenplan)', 'arbeitet konzentriert und ausdauernd'
+  ]],
+  ['2.1', 'mit anderen zusammenarbeiten', [
+    'arbeitet mit anderen zusammen', 'geht mit anderen verständnisvoll um',
+    'teilt seine Bedürfnisse und Meinungen mit', 'trifft Abmachungen und hält sich daran'
+  ]],
+  ['2.2', 'sich an Regeln halten', [
+    'hilft mit, dass in Klasse und Schulhaus gut gelernt werden kann',
+    'hält sich an Abmachungen und Regeln', 'spielt fair', 'ist pünktlich'
+  ]],
+  ['2.3', 'respektvoll mit anderen umgehen', [
+    'ist gegenüber anderen Kindern und Erwachsenen anständig',
+    'hört anderen zu und nimmt sie ernst', 'hilft anderen',
+    'setzt in Konfliktsituationen faire Mittel ein'
+  ]]
+];
+const topics = {
+  opening:'Gesprächseröffnung',
+  focus:'Schwerpunkte des Gesprächs',
+  mood:'Allgemeiner Eindruck / Befindlichkeit',
+  learning:'Fachliche Leistungen und Lernentwicklung',
+  observations:'Besondere Beobachtungen',
+  concerns:'Weitere Anliegen der Lehrperson',
+  childView:'Sicht des Kindes',
+  parentView:'Sicht der Eltern',
+  goals:'Mögliche Ziele für das Kind',
+  support:'Mögliche Unterstützungsmassnahmen'
+};
+const handwriting = ['Anliegen der Eltern', 'Gemeinsame Vereinbarungen', 'Folgetermin'];
+const personalFields = {
+  first:'Vorname des Kindes', last:'Nachname des Kindes',
+  date:'Gesprächsdatum'
+};
+const fixedTop = ['opening','focus'];
+const perspectives = ['childView','parentView'];
+const defaultOrder = ['mood','skills','learning','observations','concerns','childView','parentView','goals','support','handwriting'];
+const optionLabels = {...topics,skills:'Selbst- und Sozialkompetenzen',handwriting:'Handschriftliche Notizbereiche'};
+const hideable = [...fixedTop,...defaultOrder,...criteria.map(([number]) => number)];
+const markLabels = ['Nicht besprechen', '+ Stärke', '− Entwicklungsziel', '± Wechselhaft'];
+const gradeOptions = [['','Klassenstufe wählen'],...['3','4','5','6'].map(grade => [grade,grade + '. Klasse'])];
+const gradeValues = gradeOptions.map(([value]) => value);
+const yearKeys = ['criteria','topics','subjects','custom','order','handwriting','printLines'];
+const mainSubjects = ['Mathematik','Deutsch','NMG','Englisch'];
+const grades = Array.from({length:11},(_,i) => String(1+i*.5).replace('.',','));
+const standardsKey = 'elterngespraech.gespraechseinstieg.v1';
+function readStandards() {
+  try {
+    const data = JSON.parse(localStorage.getItem(standardsKey));
+    return Object.fromEntries(fixedTop.map(key => [key,typeof data?.[key] === 'string' ? data[key] : '']));
+  } catch {
+    return {opening:'',focus:''};
+  }
+}
+let standards = readStandards();
+function changeStandard(key, value) {
+  standards = {...standards,[key]:value};
+  try {
+    if (fixedTop.some(id => standards[id])) localStorage.setItem(standardsKey,JSON.stringify(standards));
+    else localStorage.removeItem(standardsKey);
+    $('status').textContent = value ? 'Standard auf diesem Gerät gespeichert.' : 'Standard entfernt.';
+  } catch {
+    $('status').textContent = 'Dieser Browser erlaubt keine lokale Speicherung. Die Änderung gilt für diese Sitzung.';
+  }
+  refresh();
+}
+function emptySubjects() {
+  return mainSubjects.map(name => ({name,selected:false,grade:'',note:''}));
+}
+function subjectText(subjects) {
+  return (subjects || []).filter(subject => subject.selected && subject.name.trim()).map(subject => [
+    subject.name.trim() + (subject.grade.trim() ? ' · Note ' + subject.grade.trim().replace('.',',') : ''),
+    subject.note.trim()
+  ].filter(Boolean).join('\n')).join('\n\n');
+}
+const previousVersionTopics = ['mood','learning','observations','concerns','goals','support'];
+const pairedGrade = grade => ({'3':'4','4':'3','5':'6','6':'5'}[grade] || '');
+const gradeName = grade => grade + '. Klasse';
+const isComparison = () => Boolean(state.grade) && state.yearView !== 'single';
+const historyRecord = () => isComparison() ? state.years[pairedGrade(state.grade)] : undefined;
+function yearRecord(source) {
+  return Object.fromEntries(yearKeys.map(key => [key,source[key]]));
+}
+function showHistory(container, text) {
+  if (!text.trim()) return;
+  const panel = el('aside','year-history');
+  panel.append(el('strong','',gradeName(pairedGrade(state.grade))),el('p','muted',text));
+  container.append(panel);
+}
+function chooseGrade(grade) {
+  if (grade === state.grade) return;
+  if (state.grade) {
+    state.years[state.grade] = {...yearRecord(state),date:state.personal.date,className:state.personal.className};
+    const target = state.years[grade];
+    Object.assign(state,target ? yearRecord(target) : yearRecord(emptyState()));
+    state.personal.date = target?.date || '';
+    state.personal.className = target?.className || '';
+    delete state.years[grade];
+  }
+  state.grade = grade;
+  refresh();
+  $('grade').focus();
+}
+function assessed(entry) {
+  if (!entry) return [];
+  return [...entry.marks.map((mark,index) => [mark,index]), ...entry.extra.map(({mark,text}) => [mark,text])]
+    .filter(([mark]) => mark);
+}
+function assessmentText(entry, items) {
+  const indicators = assessed(entry);
+  return [1,3,2].flatMap(rating => indicators.filter(([mark]) => mark === rating).map(([mark,value]) => {
+    const text = typeof value === 'number' ? items[value] : value.trim();
+    return text ? markLabels[mark][0] + ' ' + text : '';
+  })).filter(Boolean).join('\n');
+}
+function nextCustomId() {
+  while (state.custom.some(topic => topic.id === 'custom-' + nextTopic) || meetingRecord().entries.some(entry => entry.id === 'custom-' + nextTopic)) nextTopic++;
+  return 'custom-' + nextTopic++;
+}
+const $ = id => document.getElementById(id);
+const layoutKey = 'elterngespraech.layout.v1';
+function readLayout() {
+  try {
+    const layout = JSON.parse(localStorage.getItem(layoutKey));
+    const hidden = Array.isArray(layout?.hidden) ? hideable.filter(id => layout.hidden.includes(id)) : [];
+    const saved = Array.isArray(layout?.order) ? [...new Set(layout.order)].filter(id => defaultOrder.includes(id)) : [];
+    return {hidden,order:[...saved,...defaultOrder.filter(id => !saved.includes(id))]};
+  } catch {
+    return {hidden:[],order:[...defaultOrder]};
+  }
+}
+let layout = readLayout();
+function saveLayout(change) {
+  layout = {...layout,...change};
+  try {
+    localStorage.setItem(layoutKey,JSON.stringify(layout));
+  } catch {
+    $('status').textContent = 'Die Einstellungen gelten für neue Gespräche in dieser Sitzung. Der Browser erlaubt keine dauerhafte lokale Speicherung.';
+  }
+}
+function emptyState() {
+  return {
+    version:5, hidden:[...layout.hidden], grade:'', yearView:'comparison', years:{}, participants:[], personal:Object.fromEntries(Object.keys({...personalFields,className:''}).map(key => [key,''])),
+    people:Array.from({length:2}, () => ({name:'', address:''})),
+    criteria:criteria.map(() => ({marks:[0,0,0,0], note:'', extra:[], ruled:false})),
+    topics:{...Object.fromEntries(Object.keys(topics).map(key => [key,''])),...standards},
+    subjects:emptySubjects(),
+    custom:[], order:[...layout.order], handwriting:[false,false,false], printLines:{}, meeting:{}
+  };
+}
+let state = emptyState();
+let nextTopic = 1;
+const openSections = new Set(['personal','opening','focus','skills','1.1']);
+const isHidden = id => state.hidden.includes(id) || state.custom.some(topic => topic.id === id && topic.hidden);
+function el(tag, className = '', text = '') {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+function button(text, action, label = '') {
+  const node = el('button','',text);
+  node.type = 'button';
+  if (label) node.setAttribute('aria-label',label);
+  node.onclick = action;
+  return node;
+}
+function field(label, value, change, type = 'text', options = [], templateCategory = 'Allgemein') {
+  const wrapper = el('label','field',label);
+  const node = el(type === 'textarea' || type === 'select' ? type : 'input');
+  if (type === 'select') {
+    for (const [key, caption] of options) node.add(new Option(caption,key));
+  } else if (type === 'textarea') {
+    node.rows = 3;
+  } else {
+    node.type = type;
+  }
+  node.autocomplete = 'off';
+  node.value = value;
+  node.addEventListener(type === 'select' ? 'change' : 'input', () => {
+    change(node.value);
+    if (!meetingMode) updatePreview();
+  });
+  wrapper.append(node);
+  if(type==='textarea' && !meetingMode) addTemplateTools(wrapper,node,templateCategory);
+  return wrapper;
+}
+function section(id, title) {
+  const details = el('details');
+  details.open = openSections.has(id);
+  details.addEventListener('toggle', () => {
+    if (details.isConnected) {
+      if (details.open) openSections.add(id);
+      else openSections.delete(id);
+    }
+  });
+  const content = el('div','inside stack');
+  details.append(el('summary','',title),content);
+  return [details,content];
+}
+function marker(text, value, change) {
+  const node = el('select');
+  node.setAttribute('aria-label',text);
+  markLabels.forEach((caption,index) => node.add(new Option(caption,index)));
+  node.value = value;
+  node.dataset.mark = value;
+  node.onchange = () => {
+    node.dataset.mark = node.value;
+    change(Number(node.value));
+    updatePreview();
+  };
+  return node;
+}
+function move(list, index, offset) {
+  const other = index + offset;
+  if (other < 0 || other >= list.length) return;
+  const changesStandardOrder = list === state.order &&
+    defaultOrder.includes(list[index]) && defaultOrder.includes(list[other]);
+  [list[index],list[other]] = [list[other],list[index]];
+  if (changesStandardOrder) saveLayout({order:list.filter(id => defaultOrder.includes(id))});
+  refresh();
+}
+function arrows(list, index, title, id, focusMoved = null) {
+  const actions = el('div','actions');
+  for (const [offset, glyph, direction] of [[-1,'↑','nach oben'],[1,'↓','nach unten']]) {
+    const node = button(glyph, () => {
+      move(list,index,offset);
+      if (focusMoved) {
+        focusMoved(index + offset);
+      } else {
+        const moved = document.getElementById(id + '-' + offset);
+        (moved?.disabled ? document.getElementById(id + '-' + -offset) : moved)?.focus();
+      }
+    }, title + ' ' + direction);
+    node.id = id + '-' + offset;
+    node.disabled = index + offset < 0 || index + offset >= list.length;
+    actions.append(node);
+  }
+  return actions;
+}
+function renderSubjects(container) {
+  const rowLabels = el('p','muted','Wähle die Fächer für das Gesprächsblatt. Die Note kannst du in Halbnotenschritten auswählen oder selbst eingeben.');
+  container.append(rowLabels);
+  state.subjects.forEach((subject,index) => {
+    const row = el('div','participant fields subject-row');
+    const selected = el('label','check');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.checked = subject.selected;
+    const caption = el('span','',subject.name.trim() || 'Eigenes Fach aufnehmen');
+    check.onchange = () => { subject.selected = check.checked; updatePreview(); };
+    selected.append(check,caption);
+    row.append(selected);
+    if (index >= mainSubjects.length) {
+      const name = field('Fachname',subject.name,value => {
+        subject.name = value;
+        caption.textContent = value.trim() || 'Eigenes Fach aufnehmen';
+      });
+      name.classList.add('wide');
+      name.querySelector('input').id = 'subject-' + index;
+      row.append(name);
+    }
+    const select = field('Note auswählen',grades.includes(subject.grade) ? subject.grade : '',value => {
+      subject.grade = value;
+      manual.querySelector('input').value = value;
+    },'select',[['','Keine Note'],...grades.map(grade => [grade,grade])]);
+    const manual = field('Note manuell eingeben',subject.grade,value => {
+      subject.grade = value;
+      select.querySelector('select').value = grades.includes(value) ? value : '';
+    });
+    manual.querySelector('input').inputMode = 'decimal';
+    const note = field('Persönliche Notiz zum Fach',subject.note,value => subject.note = value,'textarea',[],'Fachliche Leistungen');
+    note.classList.add('wide');
+    row.append(select,manual,note);
+    if (index >= mainSubjects.length) {
+      row.append(button('Fach entfernen',async () => {
+        if ((subject.name.trim() || subject.note.trim() || subject.grade.trim()) &&
+            !await confirmAction('Fach entfernen','Dieses Fach und seine Einträge entfernen?','Fach entfernen')) return;
+        state.subjects.splice(index,1);
+        refresh();
+      },'Fach ' + (subject.name || index+1) + ' entfernen'));
+    }
+    container.append(row);
+  });
+  container.append(button('＋ Eigenes Fach hinzufügen',() => {
+    state.subjects.push({name:'',selected:true,grade:'',note:''});
+    refresh();
+    $('subject-' + (state.subjects.length-1)).focus();
+  }));
+}
+function renderEditor() {
+  const [personalSection, personalBody] = section('personal','Personalien');
+  personalSection.classList.add('personal-card');
+  const yearPanel = el('div','panel year-panel');
+  const controls = el('div','row');
+  const yearView = field('Umfang des Gesprächsblatts',state.yearView || 'comparison',value => {
+    state.yearView = value;
+    renderEditor();
+    $('year-view').focus();
+  },'select',[['single','Nur aktuelle Klasse'],['comparison','Zwei Schuljahre im Vergleich']]);
+  yearView.querySelector('select').id = 'year-view';
+  const gradeField = field('Klassenstufe bearbeiten',state.grade,chooseGrade,'select',gradeOptions);
+  const gradeSelect = gradeField.querySelector('select');
+  gradeSelect.id = 'grade';
+  if (state.grade) gradeSelect.options[0].disabled = true;
+  controls.append(yearView,gradeField);
+  if (isComparison()) {
+    const other = pairedGrade(state.grade);
+    const actions = el('div','year-actions');
+    actions.append(button(gradeName(other) + ' bearbeiten',() => chooseGrade(other)),
+      button(gradeName(other) + ' aus Datei übernehmen',() => $('history-file').click()));
+    controls.append(actions);
+  }
+  const yearHint = state.yearView === 'single'
+    ? 'Das Gesprächsblatt zeigt nur die aktuelle Klasse. Notizen nutzen die volle Druckbreite.'
+    : state.grade
+      ? 'Du bearbeitest die ' + gradeName(state.grade) + '. Beide Klassenstufen stehen nebeneinander. Beim Wechsel bleiben die Einträge pro Stufe erhalten.'
+      : 'Wähle die 3., 4., 5. oder 6. Klasse, um die beiden Schuljahre nebeneinander anzuzeigen.';
+  yearPanel.append(el('h3','','Zwei Schuljahre im Vergleich'),controls,el('p','muted year-hint',yearHint));
+  const fields = el('div','fields');
+  const {first,last,date} = state.personal;
+  const childName = field('Vor- und Nachname des Kindes',[first,last].filter(Boolean).join(' '),value => {
+    const [givenName = '',...familyName] = value.trim().split(/\s+/u);
+    state.personal.first = givenName;
+    state.personal.last = familyName.join(' ');
+  });
+  childName.querySelector('input').id = 'child-name';
+  fields.append(childName,field(personalFields.date,date,value => state.personal.date = value,'date'));
+  const relations = el('div','people-group stack');
+  const relationFields = el('div','fields');
+  relations.append(el('h3','','Bezugspersonen'),relationFields);
+  state.people.forEach((person,index) => {
+    const name = field('Bezugsperson ' + (index+1),person.name,value => person.name = value);
+    name.querySelector('input').id = 'person-' + index;
+    const address = field('Anrede für Bezugsperson ' + (index+1),person.address,
+      value => person.address = value,'select',[['','Keine Angabe'],['Du','per Du'],['Sie','per Sie']]);
+    relationFields.append(name,address);
+    if (index >= 2) {
+      const remove = button('Bezugsperson entfernen',() => {
+        state.people.splice(index,1);
+        refresh();
+      },'Bezugsperson ' + (index+1) + ' entfernen');
+      remove.className = 'wide';
+      relationFields.append(remove);
+    }
+  });
+  const others = el('div','people-group stack');
+  others.append(el('h3','','Weitere Gesprächsteilnehmende'));
+  state.participants.forEach((person,index) => {
+    const row = el('div','participant fields');
+    const name = field('Name der teilnehmenden Person ' + (index+1),person.name,value => person.name = value);
+    name.querySelector('input').id = 'participant-' + index;
+    const role = field('Funktion (optional)',person.role,value => person.role = value);
+    const remove = button('Entfernen',() => {
+      state.participants.splice(index,1);
+      refresh();
+      ($('participant-' + index) || $('add-participant')).focus();
+    },'Teilnehmende Person ' + (index+1) + ' entfernen');
+    remove.className = 'wide';
+    row.append(name,role,remove);
+    others.append(row);
+  });
+  const addParticipant = button('＋ Teilnehmende Person hinzufügen',() => {
+    state.participants.push({name:'',role:''});
+    refresh();
+    $('participant-' + (state.participants.length-1)).focus();
+  });
+  addParticipant.id = 'add-participant';
+  others.append(addParticipant);
+  personalBody.append(fields,relations,others);
+
+  const [skills, body] = section('skills','Selbst- und Sozialkompetenzen');
+  const guide = el('div','skill-guide');
+  for (const [label,explanation] of [
+    ['+ Stärke','Das gelingt dem Kind bereits gut. Du möchtest es im Gespräch hervorheben.'],
+    ['− Entwicklungsziel','Hier braucht das Kind noch Übung oder Unterstützung. Du möchtest den nächsten Schritt besprechen.'],
+    ['± Wechselhaft','Das gelingt dem Kind in manchen Situationen. Halte bei Bedarf ein Beispiel fest.'],
+    ['Nicht besprechen','Der Indikator erscheint nicht auf dem Gesprächsblatt.']
+  ]) {
+    const line = el('p');
+    line.append(el('strong','',label),document.createTextNode(' – ' + explanation));
+    guide.append(line);
+  }
+  body.append(guide);
+  let lastGroup = '';
+  criteria.forEach(([number,title,items],index) => {
+    if (isHidden(number)) return;
+    const group = index < 3 ? 'Selbstkompetenz' : 'Sozialkompetenz';
+    if (lastGroup !== group) body.append(el('h3','subheading',group));
+    lastGroup = group;
+    const entry = state.criteria[index];
+    const [part, content] = section(number,number + '  ' + title);
+    const indicators = el('div');
+    items.forEach((text,i) => {
+      const row = el('div','indicator');
+      const key = number + ':' + i;
+      const controls = el('div','indicator-priority-controls');
+      const priority = el('label','indicator-priority');
+      const star = el('input');
+      star.type = 'checkbox';
+      star.setAttribute('aria-label',text + ' unbedingt besprechen');
+      star.checked = Boolean(entry.marks[i]) && priorityKeys().includes(key);
+      priority.hidden = !entry.marks[i];
+      star.onchange = () => {
+        if (star.checked !== priorityKeys().includes(key)) togglePriority(key); updatePreview();
+      };
+      priority.append(star,document.createTextNode('Unbedingt besprechen'));
+      const select = marker(text,entry.marks[i],mark => {
+        entry.marks[i] = mark;
+        priority.hidden = !mark;
+        if (!mark && priorityKeys().includes(key)) togglePriority(key);
+        star.checked = Boolean(mark) && priorityKeys().includes(key);
+      });
+      controls.append(select,priority);
+      row.append(el('span','',text),controls);
+      indicators.append(row);
+    });
+    const previous = historyRecord()?.criteria[index];
+    showHistory(content,[assessmentText(previous,items),previous?.note.trim()].filter(Boolean).join('\n\n'));
+    const note = field('Eigene Beobachtungen und Beispiele',entry.note,value => entry.note = value,'textarea',[],index < 3 ? 'Selbstkompetenz' : 'Sozialkompetenz');
+    note.classList.add('criterion-note');
+    const ruled = el('label','check');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.checked = entry.ruled;
+    check.onchange = () => { entry.ruled = check.checked; if(check.checked && printLineCount(number,4)===0){state.printLines[number]=4;} updatePreview(); };
+    ruled.append(check,document.createTextNode('Platz für handschriftliche Notizen drucken'));
+    content.append(indicators);
+    if(previous){const changes=items.map((text,i)=>{const a=previous.marks[i],b=entry.marks[i];if(!a||!b)return '';const rank={2:0,3:1,1:2};return text+' · '+markLabels[a][0]+' → '+markLabels[b][0]+' '+(rank[b]>rank[a]?'↑':rank[b]<rank[a]?'↓':'→');}).filter(Boolean);if(changes.length)content.append(el('p','meeting-prepared',changes.join('\n')));}
+    entry.extra.forEach((extra,i) => {
+      const label = 'Eigener Indikator ' + (i+1);
+      const item = field(label,extra.text,value => {
+        extra.text = value;
+        item.parentElement.querySelector('select').setAttribute('aria-label',(value || label) + ' einstufen');
+      });
+      item.querySelector('input').id = 'indicator-' + index + '-' + i;
+      const row = el('div','indicator');
+      row.append(item,marker((extra.text || label) + ' einstufen',extra.mark,mark => extra.mark = mark));
+      const actions = arrows(entry.extra,i,label,'indicator-order-' + index + '-' + i,
+        moved => $('indicator-' + index + '-' + moved).focus());
+      actions.append(button('Entfernen',() => { entry.extra.splice(i,1); refresh(); },label + ' entfernen'));
+      const group = el('div');
+      group.append(row,actions);
+      content.append(group);
+    });
+    content.append(button('＋ Eigenen Indikator hinzufügen',() => {
+      entry.extra.push({text:'',mark:0});
+      refresh();
+      $('indicator-' + index + '-' + (entry.extra.length-1)).focus();
+    }));
+    content.append(note,ruled,printLineField(number,4,n=>{entry.ruled=n>0;check.checked=entry.ruled;}));
+    body.append(part);
+  });
+
+  const sections = {skills};
+  for (const [key,title] of Object.entries(topics)) {
+    const [part,content] = section(key,title);
+    if (!fixedTop.includes(key)) showHistory(content,historyRecord()?.topics[key] || '');
+    if (key === 'learning') {
+      showHistory(content,subjectText(historyRecord()?.subjects));
+      renderSubjects(content);
+    }
+    content.append(field(key === 'learning' ? 'Persönliche Notizen zur Lernentwicklung' : 'Gesprächsnotizen',
+      state.topics[key],value => state.topics[key] = value,'textarea',[],topicTemplateCategory(key)));
+    if (fixedTop.includes(key)) {
+      const controls = el('div','row');
+      controls.append(button('Als Standard speichern',() => {
+        const value = state.topics[key].trim();
+        if (!value) {
+          $('status').textContent = 'Formuliere zuerst einen Text für den Standard.';
+          return;
+        }
+        void confirmAction('Standard speichern',
+          'Dieser Text wird auf diesem Gerät gespeichert und für neue Gespräche eingesetzt. Verwende einen allgemeinen Text ohne Namen oder Angaben zu einzelnen Kindern.',
+          'Standard speichern').then(confirmed => { if (confirmed) changeStandard(key,value); });
+      }));
+      if (standards[key]) {
+        controls.append(button('Standard einsetzen',() => {
+          state.topics[key] = standards[key];
+          refresh();
+        }),button('Standard entfernen',() => changeStandard(key,'')));
+      }
+      content.append(controls);
+    }
+    if (perspectives.includes(key)) content.append(printLineField(key,3));
+    sections[key] = part;
+  }
+  const [notes,noteBody] = section('handwriting','Handschriftliche Notizbereiche');
+  handwriting.forEach((title,index) => {
+    const wrapper = el('label','check');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.checked = state.handwriting[index];
+    check.onchange = () => { state.handwriting[index] = check.checked; if(check.checked && printLineCount('hand-'+index,3)===0){state.printLines['hand-'+index]=index===2?1:3;} updatePreview(); };
+    wrapper.append(check,document.createTextNode(title));
+    noteBody.append(wrapper,printLineField('hand-'+index,index===2?1:3,n=>{state.handwriting[index]=n>0;check.checked=n>0;}));
+  });
+  sections.handwriting = notes;
+
+  const orderLabels = {...optionLabels};
+  state.custom.forEach(topic => {
+    const [part,content] = section(topic.id,topic.title.trim() || 'Eigenes Thema');
+    const title = field('Titel',topic.title,value => {
+      topic.title = value;
+      part.querySelector('summary').textContent = value.trim() || 'Eigenes Thema';
+      orderLabels[topic.id] = part.querySelector('summary').textContent;
+      const label = $('order-label-' + topic.id);
+      label.textContent = orderLabels[topic.id];
+      $('visible-label-' + topic.id).textContent = orderLabels[topic.id];
+      for (const [offset,direction] of [[-1,'nach oben'],[1,'nach unten']]) {
+        $('order-' + topic.id + '-' + offset).setAttribute('aria-label',label.textContent + ' ' + direction);
+      }
+    });
+    title.querySelector('input').id = 'title-' + topic.id;
+    content.append(title,field('Gesprächsnotizen',topic.text,value => topic.text = value,'textarea',[],'Eigene Themen'),
+      button('Thema entfernen',async () => {
+        if ((topic.title.trim() || topic.text.trim()) &&
+            !await confirmAction('Thema entfernen','Dieses Thema und seine Notizen entfernen?','Entfernen')) return;
+        state.custom = state.custom.filter(item => item !== topic);
+        state.order = state.order.filter(id => id !== topic.id);
+        openSections.delete(topic.id);
+        refresh();
+      }));
+    sections[topic.id] = part;
+    orderLabels[topic.id] = topic.title.trim() || 'Eigenes Thema';
+  });
+  const [order,orderBody] = section('order','Reihenfolge der Gesprächsinhalte');
+  state.order.forEach((id,index) => {
+    const row = el('div','reorder');
+    const label = el('span','',orderLabels[id]);
+    label.id = 'order-label-' + id;
+    if (isHidden(id)) label.classList.add('muted');
+    row.append(label,arrows(state.order,index,orderLabels[id],'order-' + id));
+    orderBody.append(row);
+  });
+  const add = button('＋ Eigenes Thema hinzufügen',() => {
+    const id = nextCustomId();
+    state.custom.push({id,title:'',text:''});
+    state.order.splice(state.order.indexOf('handwriting'),0,id);
+    openSections.add(id);
+    refresh();
+    $('title-' + id).focus();
+  });
+  const [visibility,visibilityBody] = section('visibility','Bereiche ein- und ausblenden');
+  visibilityBody.append(el('p','muted','Ausgeblendete Bereiche erscheinen weder in der Bearbeitung noch auf dem Gesprächsblatt. Beim Einblenden erscheinen ihre Einträge und Schreibzeilen wieder. Sichtbarkeit und Reihenfolge der Standardbereiche gelten auch für neue Gespräche.'));
+  const labels = {...orderLabels,...Object.fromEntries(criteria.map(([number,title]) => [number,number + ' ' + title]))};
+  for (const id of [...fixedTop,...state.order,...criteria.map(([number]) => number)]) {
+    const wrapper = el('label','check');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.id = 'visible-' + id;
+    check.checked = !isHidden(id);
+    check.onchange = () => {
+      const custom = state.custom.find(topic => topic.id === id);
+      if (custom) custom.hidden = !check.checked;
+      else {
+        state.hidden = state.hidden.filter(key => key !== id);
+        const hidden = layout.hidden.filter(key => key !== id);
+        if (!check.checked) {
+          state.hidden.push(id);
+          hidden.push(id);
+        }
+        saveLayout({hidden});
+      }
+      refresh();
+      $('visible-' + id).focus();
+    };
+    const label = el('span','',labels[id]);
+    label.id = 'visible-label-' + id;
+    wrapper.append(check,label);
+    visibilityBody.append(wrapper);
+  }
+  $('editor').replaceChildren(personalSection,yearPanel,visibility,...fixedTop.filter(key => !isHidden(key)).map(key => sections[key]),
+    ...state.order.filter(key => !isHidden(key)).map(key => sections[key]),order,add);
+}
+function printLineCount(key, fallback, record=state){const n=record?.printLines?.[key];return [0,1,2,3,4,6].includes(n)?n:fallback;}
+function printLineField(key,fallback,change){return field('Schreibzeilen im PDF',String(printLineCount(key,fallback)),v=>{state.printLines ||= {};state.printLines[key]=Number(v);if(change)change(Number(v));},'select',[0,1,2,3,4,6].map(n=>[String(n),n===0?'Keine Schreibzeilen':n+' Schreibzeilen']));}
+function collectBlocks() {
+  if(parentOutput){return parentOutput.map(([title,text])=>({headings:[['h2',title]],text}));}
+  const blocks = [];
+  const write = (text, headings = [], prefix = '', style = '') => {
+    text = text.trim().replace(/(?:\r?\n[^\S\r\n]*){3,}/g, "\n\n");
+    if (text) blocks.push({text,headings,prefix,style});
+  };
+  const otherGrade = pairedGrade(state.grade);
+  const history = historyRecord();
+  const clean = text => text.trim().replace(/(?:\r?\n[^\S\r\n]*){3,}/g, '\n\n');
+  function pair(current, other, headings, style = '') {
+    if (!isComparison()) {
+      write(current,headings,'',style);
+      return;
+    }
+    const years = [[state.grade,clean(current)],[otherGrade,clean(other)]].sort();
+    if (years.some(([,text]) => text)) blocks.push({headings,years,style});
+  }
+  const firstPersonal = blocks.length;
+  const participants = state.people
+    .filter(person => person.name.trim())
+    .map(person => person.name.trim() + (person.address ? ' (' + person.address + ')' : ''));
+  write(participants.join('\n'),[],'Bezugspersonen','metadata');
+  const others = state.participants.map(({name,role}) => {
+    name = name.trim();
+    role = role.trim();
+    return name && role ? name + ' (' + role + ')' : name || role;
+  }).filter(Boolean);
+  write(others.join('\n'),[],'Weitere Gesprächsteilnehmende','metadata');
+  if (blocks[firstPersonal]) blocks[firstPersonal].personalIntro = true;
+
+  for (const key of fixedTop) {
+    if (isHidden(key)) continue;
+    const headings = [['h2',topics[key]]];
+    if (state.topics[key].trim()) write(state.topics[key],headings);
+    else blocks.push({headings,lines:1});
+  }
+  const comparisonStart = blocks.length;
+  for (const key of state.order) {
+    if (isHidden(key)) continue;
+    if (key === 'skills') {
+      let firstSkill = true, lastCategory = "";
+      criteria.forEach(([number,title,items],index) => {
+        if (isHidden(number)) return;
+        const entry = state.criteria[index];
+        const previous = history?.criteria[index];
+        const currentText = assessmentText(entry,items);
+        const previousText = assessmentText(previous,items);
+        const currentNote = entry.note.trim();
+        const previousNote = previous?.note.trim() || '';
+        const hasIndicators = currentText || previousText;
+        const hasNotes = currentNote || previousNote;
+        const ruled = entry.ruled || previous?.ruled;
+        if (!hasIndicators && !hasNotes && !ruled) return;
+        const category = index < 3 ? 'Selbstkompetenz' : 'Sozialkompetenz';
+        const headings = [
+          ...(firstSkill ? [['h2','Selbst- und Sozialkompetenzen']] : []),
+          ...(category!==lastCategory?[['h4',category]]:[]),
+          ['h3',number + ' ' + title]
+        ];
+        if(firstSkill) headings.splice(1,0,['p','+ Stärke · − Entwicklungsziel · ± Wechselhaft · ★ Unbedingt besprechen · – nicht beurteilt']);
+        firstSkill = false; lastCategory=category;
+        if (hasIndicators) {
+          const priority=(grade,i)=> (state.priorities?.[grade||'']||[]).includes(number+':'+i);
+          const symbol=(mark,grade,i)=>mark?(priority(grade,i)?'★ ':'')+markLabels[mark][0]:'–';
+          if(isComparison()){
+            const grades=[state.grade,otherGrade].sort(); const records=grades.map(g=>g===state.grade?entry:previous);
+            const rows=items.map((text,i)=>[text,...records.map((e,j)=>symbol(e?.marks[i],grades[j],i))]).filter(row=>row.slice(1).some(x=>x!=='–'));
+            const extras=[...new Set(records.flatMap(e=>(e?.extra||[]).filter(x=>x.mark&&x.text.trim()).map(x=>x.text.trim())))];
+            extras.forEach(text=>rows.push([text,...records.map(e=>{const m=e?.extra.find(x=>x.text.trim()===text)?.mark;return m?markLabels[m][0]:'–';})]));
+            const activeColumn=grades.indexOf(state.grade)+1;
+            const rank=value=>({'+':0,'±':1,'−':2,'–':3})[value.replace('★ ','')] ?? 3;
+            rows.sort((a,b)=>rank(a[activeColumn])-rank(b[activeColumn]));
+            rows.forEach((row,i)=>blocks.push({headings:i?[]:headings,tableRow:row,tableKind:'indicator',tableStart:i===0,tableGrades:grades}));
+          }else{const text=items.map((t,i)=>entry.marks[i]?symbol(entry.marks[i],state.grade,i)+' '+t:'').filter(Boolean).concat(entry.extra.filter(x=>x.mark&&x.text.trim()).map(x=>markLabels[x.mark][0]+' '+x.text)).sort((a,b)=>['+','±','−'].indexOf(a.replace('★ ','')[0])-['+','±','−'].indexOf(b.replace('★ ','')[0])).join('\n');write(text,headings);}
+        }
+        if (hasNotes) pair(currentNote,previousNote,hasIndicators ? [] : headings,'note-layout');
+        if (!ruled) return;
+        const noteHeadings = hasIndicators || hasNotes ? [] : headings;
+        if (isComparison()) {
+          const years = [[state.grade,entry.ruled ? printLineCount(number,4) : 0],[otherGrade,previous?.ruled ? printLineCount(number,4,history) : 0]].sort();
+          blocks.push({headings:noteHeadings,yearLines:years});
+        } else {
+          blocks.push({headings:noteHeadings,lines:printLineCount(number,4)});
+        }
+      });
+    } else if (key === 'handwriting') {
+      let first = true;
+      handwriting.forEach((title,index) => {
+        if (!state.handwriting[index]) return;
+        const headings = [
+          ...(first ? [['h2','Gesprächsnotizen']] : []),
+          ['h3',title]
+        ];
+        blocks.push({headings,lines:printLineCount('hand-'+index,index === 2 ? 1 : 3)});
+        first = false;
+      });
+    } else if (perspectives.includes(key)) {
+      const headings = [['h2',topics[key]]];
+      const note = state.topics[key];
+      if (note.trim()) write(note,headings);
+      const count=printLineCount(key,3); if(count) blocks.push({headings:note.trim() ? [] : headings,lines:count});
+    } else if (key === 'learning') {
+      const withSubjects = (subjects,note) => [subjectText(subjects),note?.trim()].filter(Boolean).join('\n\n');
+      if(!isComparison()) pair(withSubjects(state.subjects,state.topics.learning),'',[['h2',topics.learning]]);
+      else {
+        const grades=[state.grade,otherGrade].sort(), records=grades.map(g=>g===state.grade?state:history);
+        const names=[...new Set(records.flatMap(e=>(e?.subjects||[]).filter(x=>x.selected&&x.name.trim()).map(x=>x.name.trim())))];
+        const rows=names.map(name=>[name,...records.map(e=>{const x=e?.subjects.find(x=>x.selected&&x.name.trim()===name);return x?[x.grade?'Note '+x.grade:'',x.note].filter(Boolean).join('\n')||'–':'–';})]);
+        if(records.some(e=>e?.topics.learning.trim())) rows.push(['Lernentwicklung',...records.map(e=>e?.topics.learning.trim()||'–')]);
+        rows.forEach((row,i)=>blocks.push({headings:i?[]:[['h2',topics.learning]],tableRow:row,tableKind:'subject',tableStart:i===0,tableGrades:grades}));
+      }
+    } else if (Object.hasOwn(topics,key)) {
+      pair(state.topics[key],history?.topics[key] || '',[['h2',topics[key]]]);
+    } else {
+      const topic = state.custom.find(item => item.id === key);
+      if (topic.text.trim()) write(topic.text,[['h2',topic.title.trim() || 'Eigenes Thema']]);
+      else if (topic.title.trim()) blocks.push({headings:[['h2',topic.title.trim()]]});
+    }
+  }
+  if (history?.custom.length) {
+    const headings = [['h2','Eigene Themen aus der ' + gradeName(otherGrade)]];
+    for (const topic of history.custom) {
+      if (topic.hidden || (!topic.title.trim() && !topic.text.trim())) continue;
+      const title = topic.title.trim() || 'Eigenes Thema';
+      if (topic.text.trim()) pair('',topic.text,[...headings,['h3',title]]);
+      else pair('',title,headings);
+      headings.length = 0;
+    }
+  }
+  if (state.grade && blocks[comparisonStart]) {
+    blocks[comparisonStart].overview = isComparison() ? [state.grade,otherGrade].sort() : [state.grade];
+  }
+  if (meetingMode) {
+    const record=meetingRecord();
+    for(const item of record.review || []) write(item.text + " · " + item.status,[["h2","Rückblick auf frühere Vereinbarungen"]]);
+    let first=true;
+    for(const topic of meetingTopics()) {
+      const note=meetingEntry(topic).note;
+      if(!note.trim()) continue;
+      write(note,[...(first?[['h2','Notizen während des Gesprächs']]:[]),['h3',topic.title]]);first=false;
+    }
+    if(record.general.trim()) write(record.general,[...(first?[['h2','Notizen während des Gesprächs']]:[]),['h3','Allgemeine Gesprächsnotizen']]);
+  }
+  return blocks;
+}
+function makePage(first) {
+  const sheet = el('article','sheet');
+  const body = el('div','sheet-body');
+  const {first:firstName,last:lastName,date} = state.personal;
+  const name = [firstName.trim(),lastName.trim()].filter(Boolean).join(' ');
+  const header = (parentOutput ? 'Vereinbarungen für die Eltern' : 'Vertraulich · Gesprächsvorbereitung') + (!first && name ? ' · ' + name : '');
+  body.append(el('p','kicker',header));
+  if (first) {
+    const dateLabel = date ? date.split('-').reverse().join('.') : '';
+    const title = [parentOutput?'Gemeinsame Vereinbarungen':'Elterngespräch',name,dateLabel].filter(Boolean).join(' | ');
+    body.append(el('h1','',title));
+  }
+  const footer = el('footer','sheet-footer');
+  sheet.append(body,footer);
+  $('measure').append(sheet);
+  return {sheet,body,footer};
+}
+function placeBlock(body, block) {
+  const node = el('div');
+  if (block.overview) {
+    const headingRow = el('div','year-pair year-overview' + (block.overview.length === 1 ? ' single-year' : ''));
+    for (const grade of block.overview) {
+      const cell = el('div','year-cell');
+      cell.append(el('span','year-label',gradeName(grade)));
+      headingRow.append(cell);
+    }
+    node.append(headingRow);
+  }
+  if (block.personalIntro) node.append(el('p','metadata-title','Personalien'));
+  for (const [tag,title] of block.headings) node.append(el(tag,tag === 'p' ? 'symbol-guide' : '',title));
+  if(block.tableRow){
+    const makeRow=(values,header=false)=>{const row=el('div','comparison-row '+block.tableKind+(header?' header':''));values.forEach(v=>row.append(el('span','',v)));return row;};
+    if(block.tableStart||!body.querySelector('.comparison-row.'+block.tableKind)) node.append(makeRow([block.tableKind==='subject'?'Fach':'Indikator',...block.tableGrades.map(gradeName)],true));
+    node.append(makeRow(block.tableRow));body.append(node);return {node};
+  }
+  if (block.yearLines) {
+    const columns = el('div','year-pair year-ruled');
+    for (const [,lines] of block.yearLines) {
+      const cell = el('div','year-cell');
+      addLines(cell,lines);
+      columns.append(cell);
+    }
+    node.append(columns);
+  }
+  if (block.years) {
+    const columns = el('div','year-pair' + (block.style === 'criterion-indicators' ? ' criterion-indicators' : ''));
+    const cells = block.years.map(([,text]) => {
+      const cell = el('div','year-cell');
+      const paragraph = el('p');
+      const content = document.createTextNode(text);
+      if (block.style === 'note-layout' && text) appendNote(paragraph,content);
+      else paragraph.append(content);
+      cell.append(paragraph);
+      columns.append(cell);
+      return content;
+    });
+    node.append(columns);
+    body.append(node);
+    return {node,cells};
+  }
+  let content;
+  if (block.text !== undefined) {
+    const p = el('p',block.style || '');
+    content = document.createTextNode(block.text);
+    if (block.style === 'note-layout') {
+      appendNote(p,content);
+    } else if (block.style === 'metadata') {
+      const value = el('span');
+      value.append(content);
+      p.append(el('strong','',block.prefix),value);
+    } else {
+      if (block.prefix) p.append(el('span','mark',block.prefix + ' · '));
+      p.append(content);
+    }
+    node.append(p);
+  }
+  addLines(node,block.lines || 0);
+  body.append(node);
+  return {node,content};
+}
+function appendNote(paragraph,content) {
+  paragraph.classList.add('note-layout');
+  const value = el('span');
+  value.append(content);
+  paragraph.append(el('span','','Notiz: '),value);
+}
+function addLines(container, count) {
+  for (let index = 0; index < count; index++) container.append(el('div','line'));
+}
+function fits(body) {
+  return body.scrollHeight <= body.clientHeight;
+}
+function fittingPrefix(body, content, characters) {
+  let low = 0;
+  let high = characters.length;
+  while (low < high) {
+    const mid = Math.ceil((low+high)/2);
+    content.data = characters.slice(0,mid).join('');
+    if (fits(body)) low = mid;
+    else high = mid-1;
+  }
+  if (low < characters.length) {
+    const minimum = Math.max(1,low-48);
+    for (let i = low; i > minimum; i--) {
+      if (/\s/u.test(characters[i-1])) return i;
+    }
+  }
+  return low;
+}
+function updatePreview() {
+  const blocks = collectBlocks();
+  const pages = [makePage(true)];
+  let page = pages[0];
+  let blocksOnPage = 0;
+  function newPage() {
+    page = makePage(false);
+    pages.push(page);
+    blocksOnPage = 0;
+  }
+  // Turn unusually long custom headings into body text so they can also span pages.
+  const prepared = blocks.flatMap(block=>{
+    if(block.lines>1&&!block.text&&!block.years){return Array.from({length:block.lines},(_,i)=>({...block,lines:1,headings:i?[]:block.headings,overview:i?null:block.overview}));}return [block];
+  }).map(block => {
+    const last = block.headings.at(-1);
+    if (!last || last[1].length <= 180) return block;
+    if (block.years) return {...block,headings:[...block.headings.slice(0,-1),[last[0],'Eigenes Thema']],
+      years:block.years.map(([grade,text]) => [grade,text ? last[1] + '\n' + text : ''])};
+    return {...block,headings:[...block.headings.slice(0,-1),[last[0],'Eigenes Thema']],
+      text:last[1] + (block.text ? '\n' + (block.prefix ? block.prefix + ' · ' : '') + block.text : ''),prefix:''};
+  });
+  for (const block of prepared) {
+    let part = {...block};
+    while (true) {
+      if(isComparison()&&!parentOutput&&(part.years||part.yearLines||part.tableRow)&&!page.body.querySelector('.year-overview')&&!part.overview) part={...part,overview:[state.grade,pairedGrade(state.grade)].sort()};
+      const {node,content,cells} = placeBlock(page.body,part);
+      if (fits(page.body)) {
+        blocksOnPage++;
+        break;
+      }
+      const roomToSplit = blocksOnPage === 0 || node.offsetHeight > page.body.clientHeight - 45;
+      if (cells && roomToSplit) {
+        cells.forEach(cell => cell.data = '');
+        const rest = part.years.map(([grade,text],index) => {
+          const characters = Array.from(text);
+          const count = fittingPrefix(page.body,cells[index],characters);
+          cells[index].data = characters.slice(0,count).join('').trimEnd();
+          return [grade,characters.slice(count).join('').trimStart()];
+        });
+        if (cells.some(cell => cell.data) && (blocksOnPage === 0 || node.offsetHeight >= 95)) {
+          part = {...part,years:rest,headings:[],overview:null};
+          if (!rest.some(([,text]) => text)) break;
+          newPage();
+          continue;
+        }
+      }
+      const canSplit = content && roomToSplit;
+      if (canSplit) {
+        const characters = Array.from(part.text);
+        const count = fittingPrefix(page.body,content,characters);
+        if (count > 0) {
+          content.data = characters.slice(0,count).join('').trimEnd();
+          if (blocksOnPage === 0 || (content.data && node.offsetHeight >= 95)) {
+            part = {...part,text:characters.slice(count).join('').trimStart(),headings:[],overview:null,personalIntro:false,
+              prefix:part.style === 'metadata' ? part.prefix : '', style:part.style};
+            if (!part.text) break;
+            newPage();
+            continue;
+          }
+        }
+      }
+      node.remove();
+      if(blocksOnPage===0 && part.tableRow){part={...part,tableRow:null,years:part.tableGrades.map((g,i)=>[g,part.tableRow[0]+'\n'+part.tableRow[i+1]])};continue;}
+      newPage();
+    }
+  }
+  if (!blocks.length) page.body.append(el('p','empty','Ausgefüllte Felder und ausgewählte Kompetenzen erscheinen hier.'));
+  const slots = pages.map(({sheet,footer},index) => {
+    footer.append(el('span','',parentOutput?'Ausgabe für die Eltern':'Persönliche Arbeitsunterlage'),el('span','',(index+1) + ' / ' + pages.length));
+    const slot = el('div','sheet-slot');
+    slot.append(sheet);
+    return slot;
+  });
+  $('sheets').replaceChildren(...slots);
+  $('page-count').textContent = pages.length + (pages.length === 1 ? ' Seite · A4' : ' Seiten · A4');
+
+  scalePages();
+}
+function scalePages() {
+  const width = $('sheets').clientWidth;
+  if (!width) return;
+  for (const slot of $('sheets').children) {
+    const sheet = slot.firstElementChild;
+    const scale = Math.min(1,width / sheet.offsetWidth);
+    slot.style.maxWidth = sheet.offsetWidth + 'px';
+    slot.style.height = (sheet.offsetHeight * scale) + 'px';
+    sheet.style.transform = 'scale(' + scale + ')';
+  }
+}
+function refresh() {
+  renderEditor();
+  updatePreview();
+}
+function validate(data) {
+  const require = condition => { if (!condition) throw new Error('Ungültiges Dateiformat'); };
+  const string = value => typeof value === 'string';
+  const dateInput = el('input');
+  dateInput.type = 'date';
+  function validDate(value) {
+    if (!string(value)) return false;
+    dateInput.value = value;
+    return dateInput.value === value;
+  }
+  function validateYear(record, legacy = false) {
+    const keys = legacy ? previousVersionTopics :
+      data.version === 3 ? Object.keys(topics).filter(key => key !== 'focus') : Object.keys(topics);
+    require(record?.topics && keys.every(key => string(record.topics[key])));
+    if (data.version === 5) require(Array.isArray(record.subjects) &&
+      record.subjects.length >= mainSubjects.length && record.subjects.every((subject,index) =>
+        string(subject?.name) && (index >= mainSubjects.length || subject.name === mainSubjects[index]) &&
+        typeof subject.selected === 'boolean' && string(subject.grade) && string(subject.note)));
+    const mark = value => Number.isInteger(value) && value >= 0 && value <= (legacy ? 2 : 3);
+    require(Array.isArray(record.criteria) && record.criteria.length === criteria.length && record.criteria.every(entry =>
+      string(entry?.note) && (legacy || typeof entry.ruled === 'boolean') && Array.isArray(entry.marks) &&
+      entry.marks.length === 4 && entry.marks.every(mark) &&
+      Array.isArray(entry.extra) && entry.extra.every(item => string(item?.text) && mark(item.mark))));
+    require(Array.isArray(record.handwriting) && record.handwriting.length === handwriting.length &&
+      record.handwriting.every(value => typeof value === 'boolean'));
+    require(Array.isArray(record.custom) && record.custom.every(item =>
+      /^custom-[1-9]\d{0,8}$/.test(item?.id ?? '') && string(item.title) && string(item.text) &&
+      (item.hidden === undefined || typeof item.hidden === 'boolean')));
+    const standard = legacy ? defaultOrder.filter(key => !perspectives.includes(key)) :
+      data.version === 3 ? ['opening',...defaultOrder] : defaultOrder;
+    const ids = [...standard,...record.custom.map(item => item.id)];
+    require(new Set(ids).size === ids.length && Array.isArray(record.order) &&
+      record.order.length === ids.length && ids.every(id => record.order.includes(id)));
+  }
+  require([1,2,3,4,5].includes(data?.version));
+  require(data.yearView === undefined || ['comparison','single'].includes(data.yearView));
+  data = {...data,yearView:data.yearView || 'comparison'};
+  require(data.personal && Object.keys(personalFields).every(key => string(data.personal[key])) && string(data.personal.className));
+  require(validDate(data.personal.date));
+  if (data.version === 1) {
+    require(string(data.personal.participants));
+    const {participants, ...details} = data.personal;
+    data = {...data,version:2,personal:details,
+      participants:participants.split(/\r?\n/).map(name => name.trim())
+        .filter(Boolean).map(name => ({name,role:''}))};
+  }
+  require(Array.isArray(data.participants) && data.participants.every(person =>
+    string(person?.name) && string(person.role)));
+  require(Array.isArray(data.people) && data.people.length >= 2 && data.people.every(person =>
+    string(person?.name) && ['','Du','Sie'].includes(person.address)));
+  if (data.version === 2) {
+    validateYear(data,true);
+    const grade = data.personal.className.trim().match(/^([3-6])(?:\s*\.?(?:\s*Klasse)?|[a-z])$/i)?.[1] || '';
+    const order = [...data.order];
+    order.splice(order.indexOf('goals'),0,'childView','parentView');
+    return {...data,version:5,subjects:emptySubjects(),grade,years:{},hidden:[],order,
+      topics:{opening:'',focus:'',childView:'',parentView:'',...data.topics},
+      criteria:data.criteria.map(entry => ({...entry,ruled:false}))};
+  }
+  validateYear(data);
+  require(gradeValues.includes(data.grade) && data.years && typeof data.years === 'object' && !Array.isArray(data.years));
+  for (const [grade,record] of Object.entries(data.years)) {
+    require(grade && grade !== data.grade && gradeValues.includes(grade));
+    validateYear(record);
+    require(validDate(record.date) && string(record.className));
+  }
+  if (data.version === 3) {
+    const updateYear = record => ({...record,subjects:emptySubjects(),topics:{...record.topics,focus:''},
+      order:record.order.filter(id => id !== 'opening')});
+    return {...updateYear(data),version:5,hidden:[],
+      years:Object.fromEntries(Object.entries(data.years).map(([grade,record]) => [grade,updateYear(record)]))};
+  }
+  require(Array.isArray(data.hidden) && new Set(data.hidden).size === data.hidden.length &&
+    data.hidden.every(id => hideable.includes(id)));
+  if (data.version === 4) return {...data,version:5,subjects:emptySubjects(),
+    years:Object.fromEntries(Object.entries(data.years).map(([grade,year]) => [grade,{...year,subjects:emptySubjects()}]))};
+  if (data.meeting !== undefined) {
+    require(data.meeting && typeof data.meeting === 'object' && !Array.isArray(data.meeting));
+    for (const [grade,record] of Object.entries(data.meeting)) {
+      require(gradeValues.includes(grade) && record && Array.isArray(record.entries) && string(record.general));
+      require(record.entries.every(entry => string(entry?.id) && string(entry.title) && string(entry.note) && typeof entry.done === 'boolean' && Array.isArray(entry.checked) && entry.checked.every(string)));
+      require(new Set(record.entries.map(entry => entry.id)).size === record.entries.length);
+    }
+  }
+  return {...data,meeting:data.meeting || {}};
+}
+function clearOpenSections() {
+  openSections.clear();
+  ['personal','opening','focus','skills','1.1'].forEach(id => openSections.add(id));
+}
+function openAction(title, content, actions) {
+  const dialog = $('action-dialog');
+  if (dialog.open) dialog.close();
+  $('dialog-title').textContent = title;
+  $('dialog-content').replaceChildren(...content);
+  $('dialog-actions').replaceChildren(...actions);
+  dialog.addEventListener('close',() => {
+    if (!dialog.open) $('dialog-content').replaceChildren();
+  },{once:true});
+  dialog.showModal();
+  return dialog;
+}
+function confirmAction(title, message, action) {
+  return new Promise(resolve => {
+    const cancel = button('Abbrechen',() => dialog.close());
+    const proceed = button(action,() => dialog.close('confirmed'));
+    proceed.className = 'dialog-primary';
+    const dialog = openAction(title,[el('p','',message)],[cancel,proceed]);
+    dialog.returnValue = '';
+    dialog.addEventListener('close',() => resolve(dialog.returnValue === 'confirmed'),{once:true});
+  });
+}
+function showActionHelp(message, actions) {
+  const target = $('action-help');
+  const close = button('Schliessen',() => {
+    target.hidden = true;
+    target.replaceChildren();
+  });
+  const controls = el('div','actions');
+  controls.append(...actions,close);
+  target.replaceChildren(el('p','',message),controls);
+  target.hidden = false;
+}
+function downloadFile(file) {
+  const url = URL.createObjectURL(file);
+  const link = el('a');
+  link.href = url;
+  link.download = file.name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),60000);
+}
+function usesSafariMacDownloads() {
+  const agent = navigator.userAgent;
+  return agent.includes('Macintosh') && /Version\/[\d.]+ Safari\//.test(agent) &&
+    !/Mobile\//.test(agent);
+}
+function showSafariSave(file) {
+  const link = el('a','dialog-link dialog-primary','Datei laden');
+  const url = URL.createObjectURL(file);
+  link.href = url;
+  link.download = file.name;
+  const cancel = button('Schliessen',() => dialog.close());
+  const dialog = openAction('Datei speichern',[
+    el('p','',file.name),
+    el('p','muted','Damit Safari nach dem Ordner fragt, wähle unter «Safari → Einstellungen → Allgemein → Speicherort für Datei-Downloads» die Option «Bei jedem Download nachfragen». Klicke danach auf «Datei laden».')
+  ],[link,cancel]);
+  dialog.addEventListener('close',() => setTimeout(() => URL.revokeObjectURL(url),60000),{once:true});
+}
+async function saveFile(file, data, original = data) {
+  if (typeof window.showSaveFilePicker !== 'function') {
+    if (usesSafariMacDownloads()) {
+      showSafariSave(file);
+      return;
+    }
+    downloadFile(file);
+    showActionHelp('Der Download wurde angefordert. Falls keine Datei erscheint, kannst du die Gesprächsdaten kopieren und in Safari oder Chrome einfügen.',[
+      button('Gesprächsdaten kopieren',() => copyConversation(data))
+    ]);
+    return;
+  }
+  try {
+    // Invoke the system picker directly during the button's click.
+    const handle = await window.showSaveFilePicker({
+      suggestedName:file.name,
+      types:[{description:'Gesprächsdatei',accept:{'application/json':['.json']}}]
+    });
+    const writable = await handle.createWritable();
+    await writable.write(file);
+    await writable.close(); savedSnapshot=original;
+    $('status').textContent = 'Gespeichert: ' + handle.name;
+    $('action-help').hidden = true;
+    $('action-help').replaceChildren();
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      $('status').textContent = 'Speichern abgebrochen.';
+      return;
+    }
+    showActionHelp('Die Datei konnte über den Systemdialog nicht gespeichert werden. Du kannst sie herunterladen oder die Gesprächsdaten kopieren.',[
+      button('Datei herunterladen',() => downloadFile(file)),
+      button('Gesprächsdaten kopieren',() => copyConversation(data))
+    ]);
+  }
+}
+async function copyConversation(text) {
+  try {
+    if(!confirm('Dateiinhalt in die Zwischenablage kopieren? Die Zwischenablage kann mit anderen Geräten synchronisiert werden. Bei unverschlüsselten Dateien enthält sie alle Gesprächsdaten.'))return;
+    await navigator.clipboard.writeText(text);
+    $('status').textContent = 'Gespräch kopiert. Öffne die HTML-Datei in Safari oder Chrome und wähle dort unten «Kopiertes Gespräch einfügen».';
+  } catch {
+    const area = el('textarea');
+    area.readOnly = true;
+    area.rows = 5;
+    area.value = text;
+    area.setAttribute('aria-label','Gesprächsdaten zum Kopieren');
+    const close = button('Schliessen',() => dialog.close());
+    const dialog = openAction('Gesprächsdaten kopieren',[
+      el('p','','Der Inhalt ist markiert. Kopiere ihn mit ⌘C oder Strg+C und wähle in Safari oder Chrome unten «Kopiertes Gespräch einfügen».'),area
+    ],[close]);
+    area.focus();
+    area.select();
+  }
+}
+function conversationFilename(personal,extension = 'json') {
+  const nameParts = [personal.first,personal.last].map(name =>
+    name.trim().replace(/[\u0000-\u001f\u007f<>:"/\\|?*]+/g,'_').replace(/[. ]+$/g,'')
+  ).filter(Boolean);
+  return ['Elterngespräch',...nameParts].join('_') + '.' + extension;
+}
+$('export').onclick = async () => {
+  const data = JSON.stringify(state,null,2);
+  let packed;try{packed=await privacyBackup.pack(data);}catch(error){$('status').textContent=error.message;return;}
+  if(packed===null)return;
+  const file = new File([packed],conversationFilename(state.personal),{type:'application/json'});
+  return saveFile(file,packed,data);
+};
+async function importConversation(text) {
+  let imported;
+  try {
+    const unpacked=await privacyBackup.unpack(text);if(unpacked===null)return;
+    imported = validate(JSON.parse(unpacked));
+  } catch (error) {
+    $('status').textContent = 'Die Gesprächsdaten konnten nicht gelesen werden: '+error.message;
+    return;
+  }
+  if (JSON.stringify(state) !== JSON.stringify(emptyState()) &&
+      !await confirmAction('Gespräch öffnen','Die aktuellen Eingaben durch die neuen Gesprächsdaten ersetzen?','Gespräch übernehmen')) return;
+  state = {...imported,meeting:imported.meeting || {}}; savedSnapshot=JSON.stringify(state); timerStart=0;
+  meetingActive = null;
+  setMeetingMode(false);
+  nextTopic = 1;
+  clearOpenSections();
+  refresh();
+  $('action-help').hidden = true;
+  $('action-help').replaceChildren();
+  $('status').textContent = 'Gesprächsvorbereitung geöffnet.';
+}
+$('paste-open').onclick = () => {
+  const area = el('textarea');
+  area.rows = 6;
+  area.setAttribute('aria-label','Kopierte Gesprächsdaten');
+  const cancel = button('Abbrechen',() => dialog.close());
+  const load = button('Gespräch übernehmen',() => {
+    const text = area.value;
+    if (text.trim()) dialog.addEventListener('close',() => void importConversation(text),{once:true});
+    dialog.close();
+  });
+  const dialog = openAction('Kopiertes Gespräch einfügen',[
+    el('p','','Füge hier die mit «Gesprächsdaten kopieren» kopierten Daten ein.'),area
+  ],[cancel,load]);
+  area.focus();
+};
+$('import').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const input = $('file');
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+  try {
+    await importConversation(await file.text());
+  } catch {
+    $('status').textContent = 'Die Gesprächsdatei konnte nicht gelesen werden.';
+  }
+};
+$('history-file').onchange = async () => {
+  const input = $('history-file');
+  const file = input.files[0];
+  input.value = '';
+  const target = pairedGrade(state.grade);
+  const draft = state;
+  if (!file || !target || !isComparison()) return;
+  let imported;
+  try {
+    const unpacked=await privacyBackup.unpack(await file.text());if(unpacked===null)return;
+    imported = validate(JSON.parse(unpacked));
+  } catch {
+    $('status').textContent = 'Diese Gesprächsdatei konnte nicht gelesen werden.';
+    return;
+  }
+  if (state !== draft || !isComparison() || pairedGrade(state.grade) !== target) return;
+  const record = imported.years[target] || (
+    !imported.grade || imported.grade === target
+      ? {...yearRecord(imported),date:imported.personal.date,className:imported.personal.className}
+      : null
+  );
+  if (!record) {
+    $('status').textContent = 'Die gewählte Datei enthält keine Vorbereitung für die ' + gradeName(target) + '.';
+    return;
+  }
+  const name = [imported.personal.first,imported.personal.last].map(text => text.trim()).filter(Boolean).join(' ');
+  const normalizeName=v=>v.normalize('NFC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('de-CH');
+  const currentName=[state.personal.first,state.personal.last].filter(Boolean).join(' ');
+  if(!normalizeName(currentName)||!normalizeName(name)||normalizeName(currentName)!==normalizeName(name)){
+    $('status').textContent='Import abgebrochen: Der Name in der Vergleichsdatei stimmt nicht mit dem aktuellen Kind überein. Prüfe bei abweichender Schreibweise zuerst die Namen.';alert($('status').textContent);return;
+  }
+  const message = 'Gesprächsinhalte' + (name ? ' von ' + name : '') + ' für die ' + gradeName(target) + ' übernehmen?';
+  const replacement = state.years[target] ? ' Die Einträge dieser Stufe werden ersetzt.' : '';
+  if (!await confirmAction('Vergleichsstufe übernehmen',message + replacement,'Übernehmen')) return;
+  state.years[target] = record;
+  state.meeting ||= {}; if(imported.meeting?.[target]) state.meeting[target]=imported.meeting[target]; else delete state.meeting[target];
+  refresh();
+  $('status').textContent = 'Gesprächsinhalte für die ' + gradeName(target) + ' übernommen.';
+};
+$('reset').onclick = async () => {
+  if (!await confirmAction('Neues Gespräch','Die aktuellen Gesprächsdaten werden verworfen. Die gespeicherte Sichtbarkeit und Reihenfolge der Standardbereiche bleiben erhalten.','Neues Gespräch beginnen')) return;
+  state = emptyState(); savedSnapshot=JSON.stringify(state); timerStart=0;
+  meetingActive = null;
+  setMeetingMode(false);
+  nextTopic = 1;
+  clearOpenSections();
+  refresh();
+  $('action-help').hidden = true;
+  $('action-help').replaceChildren();
+  $('status').textContent = 'Die Eingaben wurden zurückgesetzt.';
+};
+function pageImage(original) {
+  const sheet = original.cloneNode(true);
+  sheet.style.transform = 'none';
+  $('measure').append(sheet);
+  try {
+    const origin = sheet.getBoundingClientRect();
+    const canvas = el('canvas');
+    const scale = 2;
+    canvas.width = Math.ceil(origin.width * scale);
+    canvas.height = Math.ceil(origin.height * scale);
+    const ctx = canvas.getContext('2d',{alpha:false});
+    ctx.scale(scale,scale);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0,0,origin.width,origin.height);
+    const range = document.createRange();
+
+    function paintText(node,style) {
+      ctx.font = [style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+      ctx.fillStyle = style.color;
+      ctx.textBaseline = 'alphabetic';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+      const ascent = ctx.measureText('Ag').fontBoundingBoxAscent ?? parseFloat(style.fontSize);
+      let line = null;
+      function drawLine() {
+        if (!line) return;
+        const text = style.textTransform === 'uppercase' ? line.text.toLocaleUpperCase('de-CH') : line.text;
+        ctx.fillText(text,line.left-origin.left,line.top-origin.top+ascent);
+      }
+      let offset = 0;
+      const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('de-CH') : null;
+      const letters = segmenter ? [...segmenter.segment(node.data)].map(item => item.segment) : Array.from(node.data);
+      for (const letter of letters) {
+        range.setStart(node,offset);
+        offset += letter.length;
+        range.setEnd(node,offset);
+        const box = range.getBoundingClientRect();
+        if (!box.width || letter === '\n' || letter === '\r') continue;
+        if (!line || Math.abs(line.top-box.top) > .5) {
+          drawLine();
+          line = {text:'',left:box.left,top:box.top};
+        }
+        line.text += letter;
+      }
+      drawLine();
+    }
+    function paint(node) {
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      const x = box.left-origin.left;
+      const y = box.top-origin.top;
+      ctx.fillStyle = style.backgroundColor;
+      ctx.fillRect(x,y,box.width,box.height);
+      // The A4 preview uses only solid backgrounds and straight borders.
+      for (const [side,left,top,width,height] of [
+        ['Top',x,y,box.width,parseFloat(style.borderTopWidth)],
+        ['Bottom',x,box.bottom-origin.top-parseFloat(style.borderBottomWidth),box.width,parseFloat(style.borderBottomWidth)],
+        ['Left',x,y,parseFloat(style.borderLeftWidth),box.height],
+        ['Right',box.right-origin.left-parseFloat(style.borderRightWidth),y,parseFloat(style.borderRightWidth),box.height]
+      ]) {
+        if (!width || !height) continue;
+        ctx.fillStyle = style['border' + side + 'Color'];
+        ctx.fillRect(left,top,width,height);
+      }
+      for (const child of node.childNodes) {
+        if (child.nodeType === 1) paint(child);
+        if (child.nodeType === 3 && child.data) paintText(child,style);
+      }
+    }
+    paint(sheet);
+    const jpeg = atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]);
+    return {width:canvas.width,height:canvas.height,bytes:Uint8Array.from(jpeg,letter => letter.charCodeAt(0))};
+  } finally {
+    sheet.remove();
+  }
+}
+function pdfFile(images) {
+  const encoder = new TextEncoder();
+  const parts = [];
+  const offsets = [0];
+  let length = 0;
+  function append(bytes) {
+    const chunk = typeof bytes === 'string' ? encoder.encode(bytes) : bytes;
+    parts.push(chunk);
+    length += chunk.length;
+  }
+  function object(number, ...chunks) {
+    offsets[number] = length;
+    append(number + ' 0 obj\n');
+    chunks.forEach(append);
+    append('\nendobj\n');
+  }
+  append('%PDF-1.4\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Count ' + images.length + ' /Kids [' +
+    images.map((_,index) => (3+3*index) + ' 0 R').join(' ') + '] >>');
+  images.forEach((image,index) => {
+    const page = 3+3*index;
+    const content = 'q\n595.276 0 0 841.89 0 0 cm\n/PageImage Do\nQ\n';
+    object(page,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /XObject << /PageImage ' +
+      (page+2) + ' 0 R >> >> /Contents ' + (page+1) + ' 0 R >>');
+    object(page+1,'<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream');
+    object(page+2,'<< /Type /XObject /Subtype /Image /Width ' + image.width + ' /Height ' + image.height +
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + image.bytes.length + ' >>\nstream\n',
+      image.bytes,'\nendstream');
+  });
+  const xref = length;
+  append('xref\n0 ' + offsets.length + '\n0000000000 65535 f \n');
+  for (const offset of offsets.slice(1)) append(String(offset).padStart(10,'0') + ' 00000 n \n');
+  append('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new File(parts,conversationFilename(state.personal,'pdf'),{type:'application/pdf'});
+}
+async function downloadPdf() {
+  let pdf;
+  try {
+    updatePreview();
+    pdf = pdfFile([...$('sheets').querySelectorAll('.sheet')].map(pageImage));
+  } catch {
+    $('status').textContent = 'Das PDF konnte in diesem Browser nicht erstellt werden. Verwende den Druckdialog oder öffne die Datei in Safari oder Chrome.';
+    return;
+  }
+  if (typeof window.showSaveFilePicker === 'function') {
+    try {
+      const target = await window.showSaveFilePicker({
+        suggestedName:pdf.name,types:[{description:'PDF',accept:{'application/pdf':['.pdf']}}]
+      });
+      const writable = await target.createWritable();
+      await writable.write(pdf);
+      await writable.close();
+      $('status').textContent = 'PDF gespeichert: ' + target.name;
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  if (usesSafariMacDownloads()) {
+    showSafariSave(pdf);
+    return;
+  }
+  downloadFile(pdf);
+  $('status').textContent = 'PDF-Download angefordert. Falls keine Datei erscheint, öffne die Webapp in Safari oder Chrome.';
+}
+function requestNativePrint(target, unavailable) {
+  let started = false;
+  const acknowledge = () => { started = true; };
+  target.addEventListener('beforeprint',acknowledge,{once:true});
+  target.addEventListener('afterprint',acknowledge,{once:true});
+  try {
+    target.print();
+  } catch {
+    // Some embedded browsers do not expose a native print dialog.
+  }
+  setTimeout(() => {
+    target.removeEventListener('beforeprint',acknowledge);
+    target.removeEventListener('afterprint',acknowledge);
+    if (!started && !target.closed) unavailable();
+  },850);
+}
+function showPrintFallback() {
+  if ($('action-dialog').open) return;
+  const close = button('Schliessen',() => dialog.close());
+  const save = button('PDF speichern',() => {
+    dialog.close();
+    void downloadPdf();
+  });
+  save.className = 'dialog-primary';
+  const dialog = openAction('Drucken',[
+    el('p','','Diese Browseransicht hat den nativen Druckdialog nicht geöffnet. Speichere das PDF und drucke es aus der Vorschau. In Safari oder Chrome kannst du die HTML-Datei auch direkt drucken.')
+  ],[save,close]);
+}
+function openPrintWindow() {
+  let popup;
+  try {
+    popup = window.open('','_blank','popup,width=920,height=850');
+    if (!popup) {
+      requestNativePrint(window,showPrintFallback);
+      return;
+    }
+    popup.opener = null;
+    updatePreview();
+    const target = popup.document;
+    target.documentElement.lang = 'de-CH';
+    target.title = conversationFilename(state.personal,'pdf').slice(0,-4);
+    const style = target.createElement('style');
+    style.textContent = document.querySelector('style').textContent;
+    target.head.append(style);
+    const controls = target.createElement('div');
+    controls.className = 'print-help';
+    const printButton = target.createElement('button');
+    printButton.type = 'button';
+    printButton.textContent = 'Drucken';
+    const unavailable = () => {
+      if (popup.closed) return;
+      popup.close();
+      showPrintFallback();
+    };
+    const print = () => requestNativePrint(popup,unavailable);
+    printButton.onclick = print;
+    controls.append(printButton);
+    const pages = target.importNode($('sheets'),true);
+    for (const page of pages.querySelectorAll('.sheet-slot, .sheet')) page.removeAttribute('style');
+    target.body.classList.add('print-window');
+    target.body.replaceChildren(controls,pages);
+    popup.focus();
+    popup.requestAnimationFrame(() => {
+      if (!popup.closed) print();
+    });
+  } catch {
+    if (popup && !popup.closed) popup.close();
+    requestNativePrint(window,showPrintFallback);
+  }
+}
+
+let meetingMode = false;
+let meetingActive = null;
+function meetingRecord(create = false) {
+  const key = state.grade || '';
+  if (!state.meeting) state.meeting = {};
+  if (create && !state.meeting[key]) state.meeting[key] = {entries:[],general:''};
+  return state.meeting[key] || {entries:[],general:''};
+}
+function meetingTopics() {
+  const result = [], history = historyRecord();
+  const add = (id,title,current='',previous='',items=[],always=false) => {
+    if (always || current.trim() || previous.trim() || items.length) result.push({id,title,current,previous,items});
+  };
+  for (const key of [...fixedTop,...state.order]) {
+    if (isHidden(key)) continue;
+    if (key === 'skills') {
+      criteria.forEach(([number,title,items],i) => {
+        if (isHidden(number)) return;
+        const entry = state.criteria[i], old = history?.criteria[i];
+        const selected = assessmentText(entry,items).split('\n').filter(Boolean);
+        add(number,(i<3?'Selbstkompetenz':'Sozialkompetenz')+' · '+number+' '+title,entry.note,
+          [assessmentText(old,items),old?.note].filter(Boolean).join('\n\n'),selected,entry.ruled || old?.ruled);
+      });
+    } else if (key === 'handwriting') {
+      handwriting.forEach((title,i) => {if(state.handwriting[i]) add('hand-'+i,title,'','',[],true);});
+    } else if (Object.hasOwn(topics,key)) {
+      const current = key === 'learning' ? [subjectText(state.subjects),state.topics[key]].filter(Boolean).join('\n\n') : state.topics[key];
+      const previous = fixedTop.includes(key)||perspectives.includes(key) ? '' : key === 'learning' ? [subjectText(history?.subjects),history?.topics[key]].filter(Boolean).join('\n\n') : history?.topics[key] || '';
+      add(key,topics[key],current,previous,[],fixedTop.includes(key)||perspectives.includes(key));
+    } else {
+      const custom = state.custom.find(t=>t.id===key);
+      if(custom) add(key,custom.title.trim()||'Eigenes Thema',custom.text,'',[],!!custom.title.trim());
+    }
+  }
+  if(history) for(const t of history.custom) if(!t.hidden && (t.title.trim()||t.text.trim())) add('history-'+t.id,t.title.trim()||'Eigenes Thema','',t.text,[],true);
+  if(!result.some(t=>t.id==='hand-1')) add('hand-1','Gemeinsame Vereinbarungen','','',[],true);
+  // Keep notes accessible even if a prepared topic was subsequently removed or hidden.
+  for(const entry of meetingRecord().entries) if(!result.some(t=>t.id===entry.id) && (entry.note||entry.done||entry.checked.length||entry.id.startsWith('live-'))) add(entry.id,entry.title,'','',[],true);
+  return result;
+}
+function meetingEntry(topic,create=false) {
+  const record=meetingRecord(create);
+  let entry=record.entries.find(e=>e.id===topic.id);
+  if(!entry && create){entry={id:topic.id,title:topic.title,note:'',done:false,checked:[]};record.entries.push(entry);}
+  if(entry && create) entry.title=topic.title;
+  return entry || {note:'',done:false,checked:[]};
+}
+function setMeetingMode(value) {
+  meetingMode=value;
+  document.body.classList.toggle('meeting-mode',value);
+  $('meeting').hidden=!value;
+  $('mode-prep').setAttribute('aria-pressed',String(!value));
+  $('mode-meeting').setAttribute('aria-pressed',String(value));
+  if(value) renderMeeting(); else {$('meeting').replaceChildren();updatePreview();scalePages();}
+}
+function renderMeeting() {
+  const list=meetingTopics();
+  if(!list.some(t=>t.id===meetingActive)) meetingActive=list.find(t=>!meetingEntry(t).done)?.id || list[0]?.id;
+  const topic=list.find(t=>t.id===meetingActive);
+  const header=el('div','meeting-header stack');
+  const name=[state.personal.first,state.personal.last].filter(Boolean).join(' ')||'Elterngespräch';
+  header.append(el('h2','',name),el('p','muted',[state.grade?gradeName(state.grade):'',state.personal.date.split('-').reverse().join('.')].filter(Boolean).join(' · ')));
+  const people=[...state.people.map(p=>p.name.trim()+(p.name.trim()&&p.address?' ('+p.address+')':'')),...state.participants.map(p=>[p.name,p.role].filter(Boolean).join(' · '))].filter(Boolean);
+  if(people.length) header.append(el('p','',people.join(' · ')));
+  const completed=list.filter(t=>meetingEntry(t).done).length;
+  const progress=el('progress','meeting-progress');progress.max=list.length||1;progress.value=completed;
+  header.append(el('p','muted',completed+' von '+list.length+' Themen besprochen'),progress); addMeetingTools(header,list);
+  const nav=el('nav','meeting-nav');nav.setAttribute('aria-label','Gesprächsablauf');
+  for(const t of list){const b=button((meetingEntry(t).done?'✓ ':'○ ')+t.title,()=>{meetingActive=t.id;renderMeeting();});b.setAttribute('aria-current',String(t.id===meetingActive));nav.append(b);}
+  nav.append(button('＋ Spontanes Thema',()=>{
+    const title=window.prompt('Titel des neuen Gesprächspunkts');if(!title?.trim())return;
+    const record=meetingRecord(true);let i=1;while(record.entries.some(e=>e.id==='live-'+i))i++;
+    meetingActive='live-'+i;record.entries.push({id:meetingActive,title:title.trim(),note:'',done:false,checked:[]});renderMeeting();
+  }));
+  const panel=el('div','panel stack meeting-content');
+  if(topic){
+    const entry=meetingEntry(topic);panel.append(el('h2','',topic.title));
+    if(topic.items.length){panel.append(el('h3','subheading','Vorbereitete Gesprächspunkte'));topic.items.forEach((text,i)=>{
+      const key=text+' #'+i, label=el('label','check'), check=el('input'), caption=el('span','',isPriority(topic,text)?'★ '+text:text);check.type='checkbox';check.checked=entry.checked.includes(key);label.classList.toggle('checked',check.checked);
+      check.onchange=()=>{const e=meetingEntry(topic,true);e.checked=e.checked.filter(v=>v!==key);if(check.checked)e.checked.push(key);label.classList.toggle('checked',check.checked);};label.append(check,caption);panel.append(label);
+    });}
+    if(topic.current)panel.append(el('h3','subheading','Vorbereitung'),el('p','meeting-prepared',topic.current));
+    if(topic.previous)panel.append(el('h3','subheading',gradeName(pairedGrade(state.grade))+' · Vergleich'),el('p','meeting-prepared',topic.previous));
+    const note=field('Notizen während des Gesprächs',entry.note,v=>{meetingEntry(topic,true).note=v;},'textarea');note.querySelector('textarea').placeholder='Rückmeldungen, Erkenntnisse und Vereinbarungen …';panel.append(note);
+    const controls=el('div','actions');const index=list.indexOf(topic);
+    const back=button('← Vorheriges Thema',()=>{meetingActive=list[index-1].id;renderMeeting();});back.disabled=index===0;
+    const finish=activeButton(entry.done?'Als offen markieren':'✓ Thema abgeschlossen',()=>{const e=meetingEntry(topic,true);e.done=!e.done;if(e.done&&index<list.length-1)meetingActive=list[index+1].id;renderMeeting();},entry.done);
+    const next=button('Nächstes Thema →',()=>{meetingActive=list[index+1].id;renderMeeting();});next.disabled=index===list.length-1;controls.append(back,finish,next);panel.append(controls);
+  }
+  const general=el('div','panel stack');general.append(field('Allgemeine Gesprächsnotizen',meetingRecord().general,v=>{meetingRecord(true).general=v;},'textarea'),el('p','muted','Notizen bleiben in dieser Sitzung. Mit «Gespräch speichern» sicherst du auch die Gesprächsnotizen. PDF und Druck enthalten im Gesprächsmodus zusätzlich die erfassten Gesprächsnotizen.'));
+  const grid=el('div','meeting-grid'), content=el('div');content.append(panel,general,reviewPanel());grid.append(nav,content);$('meeting').replaceChildren(header,grid);
+}
+let parentOutput=null, savedSnapshot=JSON.stringify(state), timerStart=0, timerDuration=30, timerVisible=false;
+const priorityKeys=()=>state.priorities?.[state.grade||'']||[];
+function togglePriority(key){state.priorities ||= {};const keys=priorityKeys();state.priorities[state.grade||'']=keys.includes(key)?keys.filter(k=>k!==key):[...keys,key];}
+function isPriority(topic,text){const c=criteria.find(x=>x[0]===topic.id);return !!c && priorityKeys().includes(topic.id+':'+c[2].indexOf(text.slice(2)));}
+const templateCategories=['Allgemein','Selbstkompetenz','Sozialkompetenz','Fachliche Leistungen','Ziele und Vereinbarungen','Gesprächseröffnung','Schwerpunkte','Befindlichkeit','Beobachtungen','Anliegen der Lehrperson','Sicht des Kindes','Sicht der Eltern','Unterstützung','Eigene Themen'];
+function topicTemplateCategory(key){return ({opening:'Gesprächseröffnung',focus:'Schwerpunkte',mood:'Befindlichkeit',learning:'Fachliche Leistungen',observations:'Beobachtungen',concerns:'Anliegen der Lehrperson',childView:'Sicht des Kindes',parentView:'Sicht der Eltern',goals:'Ziele und Vereinbarungen',support:'Unterstützung'})[key]||'Allgemein';}
+const defaultTemplates=[
+['Allgemein','Zeigt Interesse und Freude am Lernen.'],['Allgemein','Hat in den letzten Monaten Fortschritte gemacht.'],['Allgemein','Profitiert von klaren und überschaubaren Aufträgen.'],
+['Selbstkompetenz','Arbeitet zunehmend selbstständig und zuverlässig.'],['Selbstkompetenz','Bleibt auch bei anspruchsvollen Aufgaben zunehmend dran.'],['Selbstkompetenz','Kann die Arbeitsorganisation mit gezielter Unterstützung weiterentwickeln.'],['Selbstkompetenz','Nimmt Rückmeldungen an und setzt diese zunehmend um.'],
+['Sozialkompetenz','Geht respektvoll mit anderen Kindern um.'],['Sozialkompetenz','Bringt sich konstruktiv in Gruppenarbeiten ein.'],['Sozialkompetenz','Übt, in Konflikten die Sichtweise anderer zu berücksichtigen.'],['Sozialkompetenz','Kann eigene Anliegen zunehmend angemessen ausdrücken.'],
+['Fachliche Leistungen','Kann erarbeitete Inhalte zunehmend selbstständig anwenden.'],['Fachliche Leistungen','Zeigt Fortschritte beim Erklären eigener Lösungswege.'],['Fachliche Leistungen','Profitiert von regelmässigen, kurzen Übungsphasen.'],['Fachliche Leistungen','Benötigt bei neuen Aufgaben gelegentlich zusätzliche Orientierung.'],
+['Ziele und Vereinbarungen','Wir vereinbaren ein überschaubares Ziel und überprüfen es gemeinsam.'],['Ziele und Vereinbarungen','Die nächsten Lernschritte werden regelmässig besprochen.'],['Ziele und Vereinbarungen','Schule und Eltern tauschen sich bei Bedarf über die Entwicklung aus.']
+ ,['Gesprächseröffnung','Wir schauen gemeinsam auf die bisherige Entwicklung und besprechen die nächsten Schritte.'],['Schwerpunkte','Wir besprechen die Stärken und die nächsten Entwicklungsschritte.'],['Befindlichkeit','Wir möchten erfahren, wie sich das Kind im Schulalltag fühlt.'],['Beobachtungen','In den letzten Wochen sind positive Veränderungen sichtbar geworden.'],['Anliegen der Lehrperson','Ich möchte gemeinsam nach Möglichkeiten zur Unterstützung suchen.'],['Sicht des Kindes','Was gelingt dir bereits gut und wobei wünschst du dir Unterstützung?'],['Sicht der Eltern','Wie erleben Sie die aktuelle Entwicklung zu Hause?'],['Unterstützung','Klare, überschaubare Aufträge können das Kind unterstützen.']
+].map(([category,text])=>({category,text}));
+function normalizeTemplates(items){if(!Array.isArray(items)||!items.every(x=>typeof x==='string'||(x&&typeof x.text==='string'&&typeof x.category==='string')))throw Error('Ungültige Textbaustein-Datei');return items.map(x=>typeof x==='string'?{category:'Allgemein',text:x.trim()}:{category:templateCategories.includes(x.category)?x.category:'Allgemein',text:x.text.trim()}).filter(x=>x.text);}
+let templates=defaultTemplates.map(x=>({...x}));try{const raw=localStorage.getItem('elterngespraech.templates');if(raw!==null){const items=JSON.parse(raw);const old=normalizeTemplates(items);templates=items.every(x=>typeof x==='string')&&items.length?mergeTemplates(templates,old):items.length===0?templates:old;}const modern=localStorage.getItem('elterngespraech.templates.v2');if(modern!==null)templates=normalizeTemplates(JSON.parse(modern));}catch{}
+try{if(!localStorage.getItem('elterngespraech.templates.sections')){templates=mergeTemplates(templates,defaultTemplates.filter(t=>templateCategories.indexOf(t.category)>=5));localStorage.setItem('elterngespraech.templates.v2',JSON.stringify(templates));localStorage.setItem('elterngespraech.templates.sections','1');}}catch{}
+function mergeTemplates(a,b){return [...a,...b.filter((x,i)=>!a.some(y=>y.category===x.category&&y.text===x.text)&&b.findIndex(y=>y.category===x.category&&y.text===x.text)===i)];}
+function persistTemplates(){try{localStorage.setItem('elterngespraech.templates.v2',JSON.stringify(templates));}catch{$('status').textContent='Textbausteine konnten nicht lokal gespeichert werden. Bitte exportieren.';}document.querySelectorAll('.template-tools select').forEach(s=>s.refreshTemplates?.());}
+function fillTemplateOptions(select,category=''){const previous=select.selectedOptions[0]?.dataset.templateKey;select.replaceChildren(new Option('Textbaustein wählen',''));for(const c of templateCategories){if(category&&c!==category)continue;const group=el('optgroup');group.label=c;templates.forEach((t,i)=>{if(t.category!==c)return;const o=new Option(t.text,String(i));o.dataset.templateKey=JSON.stringify(t);group.append(o);if(o.dataset.templateKey===previous)o.selected=true;});if(group.children.length)select.append(group);}}
+function addTemplateTools(wrapper,node,category){
+  const tools=el('div','template-tools');const select=el('select');select.setAttribute('aria-label','Textbaustein auswählen');
+  select.refreshTemplates=()=>{fillTemplateOptions(select,category);};select.refreshTemplates();
+  const insert=button('Einfügen',()=>{const t=templates[Number(select.value)];if(select.value===''||!t)return;node.value+=(node.value?'\n':'')+t.text;node.dispatchEvent(new Event('input'));});
+  const add=button('＋',()=>editTemplate(category,null),'Textbaustein hinzufügen');add.title='Textbaustein hinzufügen';
+  const edit=button('✎',()=>manageTemplates(category,select.value===''?null:Number(select.value)),'Textbausteine bearbeiten');edit.title='Textbausteine bearbeiten';
+  tools.append(select,insert,add,edit);wrapper.append(tools);
+}
+function editTemplate(category,index=null,back=null){
+  const content=el('div','stack');const area=el('textarea');area.rows=4;area.value=index===null?'':templates[index].text;area.placeholder='Formulierung ohne personenbezogene Angaben';const message=el('p','muted');
+  content.append(el('p','muted',category),area,message);
+  const finish=()=>{dialog.close();if(back)back();};
+  const dialog=openAction(index===null?'Textbaustein hinzufügen':'Textbaustein bearbeiten',[content],[button('Abbrechen',finish),button('Speichern',()=>{const text=area.value.trim();if(!text){message.textContent='Bitte einen Text eingeben.';return;}if(templates.some((t,i)=>i!==index&&t.category===category&&t.text===text)){message.textContent='Dieser Textbaustein ist bereits vorhanden.';return;}if(index===null)templates.push({category,text});else templates[index]={category,text};persistTemplates();finish();})]);area.focus();
+}
+function manageTemplates(initialCategory='',initial=null){
+  const content=el('div','stack');const filter=el('select');filter.setAttribute('aria-label','Abschnitt auswählen');filter.append(new Option('Alle Abschnitte',''),...templateCategories.map(c=>new Option(c,c)));filter.value=initialCategory;
+  const list=el('div','stack');const message=el('p','muted');
+  function refresh(){list.replaceChildren();templates.forEach((t,i)=>{if(filter.value&&t.category!==filter.value)return;const row=el('div','participant stack');row.append(el('p','',t.text));if(!filter.value)row.append(el('p','muted',t.category));const actions=el('div','row');actions.append(button('Bearbeiten',()=>{const c=filter.value;dialog.close();editTemplate(t.category,i,()=>manageTemplates(c));}),button('Löschen',()=>{if(confirm('Textbaustein löschen?')){templates.splice(i,1);persistTemplates();refresh();}}));row.append(actions);list.append(row);});if(!list.children.length)list.append(el('p','muted','Noch keine Textbausteine in diesem Abschnitt.'));}
+  filter.onchange=refresh;const file=el('input');file.type='file';file.accept='.json,application/json';file.hidden=true;file.onchange=async()=>{try{const parsed=JSON.parse(await file.files[0].text());templates=mergeTemplates(templates,normalizeTemplates(Array.isArray(parsed)?parsed:parsed.templates));persistTemplates();refresh();message.textContent='Textbausteine importiert.';}catch{message.textContent='Die Datei konnte nicht importiert werden.';}finally{file.value='';}};
+  const transfer=el('div','extra-tools');transfer.append(button('Exportieren',()=>downloadFile(new File([JSON.stringify({version:1,templates},null,2)],'Textbausteine.json',{type:'application/json'}))),button('Importieren',()=>file.click()),button('Standardbausteine ergänzen',()=>{templates=mergeTemplates(templates,defaultTemplates);persistTemplates();refresh();}));
+  const add=button('＋ Textbaustein hinzufügen',()=>{const c=filter.value||'Allgemein';dialog.close();editTemplate(c,null,()=>manageTemplates(c));});
+  content.append(filter,add,list,transfer,file,message);refresh();const dialog=openAction('Textbausteine verwalten',[content],[button('Schliessen',()=>dialog.close())]);if(initial!==null){dialog.close();editTemplate(templates[initial].category,initial,()=>manageTemplates(initialCategory));}
+}
+function activeButton(label,action,active){const b=button(label,action);b.setAttribute('aria-pressed',String(Boolean(active)));return b;}
+function addMeetingTools(header,list){const tools=el('div','extra-tools');const record=meetingRecord();const status=el('strong','',record.closed?'Abgeschlossen':timerStart?'Durchgeführt / laufend':'Vorbereitet');const clock=el('span','muted');clock.id='meeting-clock';const duration=el('select');duration.setAttribute('aria-label','Geplante Dauer');[15,20,30,45,60].forEach(n=>duration.add(new Option(n+' Min.',n)));duration.value=timerDuration;duration.onchange=()=>{timerDuration=Number(duration.value);tick();};tools.append(status,button(timerStart?'Zeit neu starten':'Zeit starten',()=>{timerStart=Date.now();timerVisible=true;renderMeeting();}),duration,activeButton(timerVisible?'Zeit ausblenden':'Zeit anzeigen',()=>{timerVisible=!timerVisible;renderMeeting();},timerVisible),clock,button(record.closed?'Wieder öffnen':'Gespräch abschliessen',()=>{const open=list.filter(t=>!meetingEntry(t).done).length;if(!record.closed&&open&&!confirm(open+' Themen sind noch offen. Trotzdem abschliessen?'))return;meetingRecord(true).closed=!record.closed;renderMeeting();}));header.append(tools);tick();}
+function tick(){const c=$('meeting-clock');if(!c)return;c.hidden=!timerVisible;if(timerVisible){const sec=timerStart?Math.floor((Date.now()-timerStart)/1000):0;c.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' / '+timerDuration+' Min.';}}
+setInterval(tick,1000);
+function reviewPanel(){const box=el('div','panel stack');box.append(el('h3','','Frühere Vereinbarungen'));const prior=state.meeting?.[pairedGrade(state.grade)]?.entries?.find(e=>e.id==='hand-1')?.note;const record=meetingRecord();if(prior)box.append(button('Frühere Vereinbarungen übernehmen',()=>{const r=meetingRecord(true);r.review ||= [];for(const text of prior.split(/\n/).map(t=>t.trim()).filter(Boolean))if(!r.review.some(x=>x.text===text))r.review.push({text,status:'Offen'});renderMeeting();}));for(const item of record.review||[]){box.append(field(item.text,item.status,v=>item.status=v,'select',['Offen','Teilweise','Erreicht'].map(x=>[x,x])));}return box;}
+function parentPdf(){const record=meetingRecord();const items=[['Gemeinsame Vereinbarungen',record.entries.find(e=>e.id==='hand-1')?.note||''],['Gemeinsame Ziele',''],['Unterstützung',''],['Nächster Termin',record.entries.find(e=>e.id==='hand-2')?.note||'']];const fields=items.map(([title,text])=>{const label=el('label','field',title);const area=el('textarea');area.value=text;label.append(area);return label;});const dialog=openAction('PDF für Eltern – Inhalte prüfen',fields,[button('Abbrechen',()=>dialog.close()),button('PDF erstellen',async()=>{parentOutput=items.map(([title],i)=>[title,fields[i].querySelector('textarea').value.trim()]).filter(x=>x[1]);if(!parentOutput.length){parentOutput=null;return;}dialog.close();try{await downloadPdf();}finally{parentOutput=null;updatePreview();}})]);}
+const toolbar=el('div','extra-tools');
+const fullscreenButton=activeButton('Vollbild',async()=>{
+  try{if(document.fullscreenElement || document.webkitFullscreenElement){await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen?.());}else{const root=document.documentElement;await (root.requestFullscreen ? root.requestFullscreen() : root.webkitRequestFullscreen?.());}}catch(error){$('status').textContent='Der Vollbildmodus konnte nicht gewechselt werden.';}
+  syncFullscreen();
+},false);
+function syncFullscreen(){const active=Boolean(document.fullscreenElement || document.webkitFullscreenElement);fullscreenButton.textContent=active?'Fenster':'Vollbild';fullscreenButton.setAttribute('aria-pressed',String(active));}
+document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
+const fontButton=activeButton('Schriftgrösse ±',()=>{const active=document.body.classList.toggle('meeting-large');fontButton.setAttribute('aria-pressed',String(active));},false);
+const privacyButton=activeButton('Sichtschutz',()=>{cover.hidden=false;privacyButton.setAttribute('aria-pressed','true');},false);
+toolbar.append(button('PDF für Eltern',parentPdf),fullscreenButton,fontButton,privacyButton,button('Textbausteine',()=>manageTemplates()));document.querySelector('.meeting-switch').after(toolbar);
+const cover=el('div','privacy-cover');cover.id='privacy-cover';cover.hidden=true;cover.append(el('h2','','Vertrauliche Inhalte ausgeblendet'),button('Ansicht wieder anzeigen',()=>{cover.hidden=true;privacyButton.setAttribute('aria-pressed','false');}));document.body.append(cover);syncFullscreen();
+window.addEventListener('beforeunload',e=>{if(JSON.stringify(state)!==savedSnapshot){e.preventDefault();e.returnValue='';}});
+$('mode-prep').onclick=()=>setMeetingMode(false);
+$('mode-meeting').onclick=()=>setMeetingMode(true);
+
+
+function appInfo(title, sections, extra = []) {
+  const content = el('div','app-info');
+  for (const [heading,text] of sections) { const part=el('section'); part.append(el('h3','',heading),el('p','',text)); content.append(part); }
+  const dialog=openAction(title,[content],[...extra,button('Schliessen',()=>dialog.close())]);
+}
+$('app-help').onclick=()=>appInfo('Kurzanleitung',[
+  ['1. Gespräch vorbereiten','Erfasse die Personalien, wähle die Klassenstufe und die Kompetenzen aus. Ergänze Beobachtungen und weitere Themen. Mit «Unbedingt besprechen» markierst du wichtige Indikatoren.'],
+  ['2. Gespräch führen','Wechsle in den Gesprächsmodus, hake besprochene Punkte ab und erfasse Rückmeldungen und Vereinbarungen in den separaten Notizfeldern. Alternativ kannst du die Vorbereitung ausdrucken.'],
+  ['3. Schuljahre vergleichen','Wähle in der Vorbereitung «Zwei Schuljahre im Vergleich». Du kannst die andere Klassenstufe bearbeiten oder aus einer früher gespeicherten Datei übernehmen.'],
+  ['4. Gespräch sichern','Mit «Gespräch speichern» sicherst du die bearbeitbaren Daten als JSON-Datei. Mit «Gespräch öffnen» kannst du sie später weiterbearbeiten. PDF und Druck dienen der Dokumentation; das Eltern-PDF enthält nur die von dir geprüften Inhalte.'],
+  ['5. Datenschutz','Gesprächsdaten bleiben während der Bearbeitung in der Sitzung. Speichere sie bewusst an einem geschützten, von deiner Schule zugelassenen Ort.']
+],[button('Demogespräch laden',()=>{ $('action-dialog').close(); setTimeout(loadDemo,0); })]);
+$('app-news').onclick=()=>appInfo('Was ist neu? · Version 1.0',[
+ ['Erste Veröffentlichung','Gesprächsvorbereitung und digitaler Gesprächsmodus, Kompetenzindikatoren mit Schwerpunkten, Schuljahresvergleich, Textbausteine, Gesprächsnotizen, Vereinbarungen, PDF-Ausgaben und persönliche Farbschemata.'],
+ ['Neu zur Weitergabe','Integrierte Kurzanleitung, fiktives Demogespräch, Versionsangabe, Datenschutzinformationen und Feedback per E-Mail.']]);
+$('app-privacy').onclick=()=>appInfo('Datenschutz',[
+ ["Gesprächsdaten","Alle eingegebenen Daten werden direkt auf deinem Gerät verarbeitet und nicht an einen Server übermittelt. Beim Schliessen der App gehen nicht gespeicherte Gesprächsdaten verloren."],
+ ["Einstellungen","Farben, Layout, Standards und Textbausteine können im Browser gespeichert werden. Diese Daten sind nicht durch ein zusätzliches Passwort geschützt. Verwende für Standards und Textbausteine keine Angaben zu einzelnen Kindern oder Eltern."],
+ ["Dateien","Sicherungsdateien (JSON) können mit einem Passwort geschützt werden. PDF-Dateien sind nicht passwortgeschützt. Auch bei geschützten Sicherungen bleibt der Dateiname sichtbar. Verwende die App nur auf geschützten Schulgeräten und speichere Dateien an dafür vorgesehenen Speicherorten. Nicht mehr benötigte Dateien musst du separat löschen. Prüfe das Eltern-PDF vor dem Weitergeben."],
+ ["Zwischenablage und Sichtschutz","Kopierte Inhalte können mit anderen Geräten synchronisiert werden. Der Sichtschutz blendet Inhalte nur aus und sperrt den Zugriff nicht. Exportierte Dateien und geöffnete Druckfenster musst du separat löschen bzw. schliessen. Der Anbieter, auf dessen Server die App bereitgestellt wird, kann technische Zugriffsdaten wie die IP-Adresse erfassen."],
+ ["Feedback","Der Feedback-Link öffnet dein E-Mail-Programm. Die App verschickt keine Gesprächsdaten mit. Bitte sende keine Angaben zu einzelnen Kindern oder Eltern."]]);
+async function loadDemo(){
+ if(!await confirmAction('Demogespräch laden','Die aktuellen Eingaben werden durch fiktive Beispieldaten ersetzt. Speichere ein bestehendes Gespräch zuerst. Deine persönlichen Einstellungen bleiben erhalten.','Demogespräch laden'))return;
+ const demo=emptyState(); demo.hidden=[]; demo.order=[...defaultOrder]; demo.grade='6'; demo.yearView='comparison';
+ demo.personal={first:'Lena',last:'Beispiel',date:'2027-01-14',className:'6a'};
+ demo.people=[{name:'Sandra Beispiel',address:'Du'},{name:'Thomas Beispiel',address:'Sie'}];
+ demo.topics={opening:'Begrüssung und kurzer Rückblick.',focus:'Selbständigkeit und Lernentwicklung',mood:'Lena kommt gerne zur Schule und fühlt sich in der Klasse wohl.',learning:'Zeigt Fortschritte beim Kopfrechnen.',observations:'Arbeitet bei klaren Aufträgen zunehmend selbständig.',concerns:'Arbeitsmaterial am Ende des Tages kontrollieren.',childView:'Lena möchte sich häufiger melden.',parentView:'Rückmeldung zu den Hausaufgaben erfragen.',goals:'Arbeitsaufträge selbständig beginnen.',support:'Kurze Checkliste für längere Arbeitsphasen.'};
+ demo.criteria.forEach((entry,i)=>{entry.marks=[[1,1,0,3],[1,0,0,2],[2,1,0,3],[1,0,1,0],[0,3,1,0],[1,1,1,0]][i];});
+ demo.criteria[2].note='Bei längeren Aufgaben helfen kurze Zwischenziele.'; demo.criteria[2].ruled=true;
+ demo.subjects[0]={name:'Mathematik',selected:true,grade:'5',note:'Sicher im Kopfrechnen.'}; demo.subjects[1]={name:'Deutsch',selected:true,grade:'4,5',note:'Rechtschreibung weiter festigen.'};
+ demo.handwriting=[true,true,true]; demo.priorities={'6':['1.3:0','1.2:3']};
+ const old=emptyState(); old.criteria[2].marks=[2,3,0,2]; old.criteria[2].note='Benötigt häufig einen Impuls zum Arbeitsbeginn.'; old.topics.mood='Hat sich gut in der Klasse eingelebt.'; old.topics.learning='Kopfrechnen weiter üben.'; old.subjects[0]={name:'Mathematik',selected:true,grade:'4,5',note:'Übt regelmässig.'};
+ demo.years['5']={...yearRecord(old),date:'2026-01-15',className:'5a'};
+ demo.meeting={'6':{entries:[{id:'opening',title:topics.opening,note:'Alle Beteiligten sind anwesend.',done:true,checked:[]},{id:'hand-1',title:'Gemeinsame Vereinbarungen',note:'Eine Checkliste für selbständige Arbeitsphasen ausprobieren.',done:false,checked:[]}],general:'Fiktives Beispiel – keine echten Schülerdaten.'}};
+ state=demo; savedSnapshot=JSON.stringify(state); timerStart=0; meetingActive=null; nextTopic=1; clearOpenSections(); setMeetingMode(false); refresh(); $('action-help').hidden=true; $('action-help').replaceChildren(); $('status').textContent='Demogespräch mit fiktiven Daten geladen.'; window.scrollTo(0,0);
+}
+$('app-demo').onclick=loadDemo;
+$('app-wipe').onclick=async()=>{if(!await confirmAction('Alle lokalen Daten löschen','Aktuelle Gesprächsdaten und lokal gespeicherte Standards, Textbausteine, Layout und Farbe werden entfernt. Exportierte Dateien sowie geöffnete Druckfenster bleiben bestehen.','Alle löschen'))return;try{for(const k of [layoutKey,standardsKey,'elterngespraech.templates','elterngespraech.templates.v2','elterngespraech.templates.sections','elterngespraech.theme.v1'])localStorage.removeItem(k);}catch{alert('Lokale Daten konnten nicht vollständig gelöscht werden. Bitte Websitedaten in den Browser-Einstellungen löschen.');return;}savedSnapshot=JSON.stringify(state);window.location.reload();};
+
+window.addEventListener('beforeprint',()=>{if(meetingMode)updatePreview();});
+$('print').onclick = openPrintWindow;
+$('save-pdf').onclick = downloadPdf;
+new ResizeObserver(scalePages).observe($('preview'));
+refresh();
+document.fonts.ready.then(updatePreview);
+
+// Nur die Farbauswahl wird lokal gespeichert, keine Gesprächsdaten.
+(function(){
+  const picker=document.getElementById('app-theme');
+  const key='elterngespraech.theme.v1';
+  const allowed=Array.from(picker.options,option=>option.value);
+  let selected='mono';
+  try{const saved=localStorage.getItem(key);if(allowed.includes(saved))selected=saved;}catch{}
+  function apply(value){document.documentElement.dataset.theme=value;picker.value=value;}
+  apply(selected);
+  picker.addEventListener('change',()=>{apply(picker.value);try{localStorage.setItem(key,picker.value);}catch{}});
+})();
+</script>
+</body>
+</html>
